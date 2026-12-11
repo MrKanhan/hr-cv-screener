@@ -1,0 +1,160 @@
+{%- from "_macros.html" import lang_menu, theme_menu with context -%}
+{%- set authed = current_user.is_authenticated -%}
+{%- set chrome = authed and not bare -%}
+{%- set path = request.path -%}
+<!DOCTYPE html>
+<html lang="{{ ui_lang }}" dir="{{ ui_dir }}" data-bs-theme="{{ 'dark' if ui_theme == 'dark' else 'light' }}"
+      data-theme-default="{{ ui_theme }}" class="i18n-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}common.app_name{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  {# theme + failsafe run before first paint so there is no light/dark or untranslated flash #}
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var pref = localStorage.getItem('hrcv_theme') || d.getAttribute('data-theme-default') || 'auto';
+        var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        d.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        if (localStorage.getItem('hrcv_sidebar') === 'collapsed') d.setAttribute('data-sidebar', 'collapsed');
+      } catch (e) {}
+      setTimeout(function () { d.classList.remove('i18n-loading'); }, 3000);
+    })();
+  </script>
+  <link id="bs-css" rel="stylesheet"
+        data-ltr="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}"
+        data-rtl="{{ url_for('static', filename='vendor/bootstrap/bootstrap.rtl.min.css') }}"
+        href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.rtl.min.css' if ui_dir == 'rtl' else 'vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/datatables/dataTables.bootstrap5.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/datatables/responsive.bootstrap5.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/sweetalert2/sweetalert2.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ 'app-bare' if not chrome }}"
+      data-auth="{{ 1 if authed else 0 }}"
+      {% if authed %}data-user-id="{{ current_user.id }}" data-username="{{ current_user.username }}" data-role="{{ current_user.role }}"{% endif %}
+      data-i18n-base="{{ url_for('static', filename='i18n/en.json')|replace('en.json', '') }}">
+  <a class="skip-link" href="#main" data-i18n="common.skip_to_content"></a>
+
+  <div class="app-shell">
+    {% if chrome %}
+    <div class="sidebar-wrap">
+      <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebar-brand-m">
+        <div class="offcanvas-header">
+          <a class="brand" href="/" id="sidebar-brand-m">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="36" height="36">
+            <span class="brand-name" data-i18n="common.app_name"></span>
+          </a>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"
+                  data-i18n-aria-label="common.close_menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="sidebar-inner">
+            <a class="brand d-none d-lg-flex mb-2" href="/">
+              <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="36" height="36">
+              <span class="brand-name" data-i18n="common.app_name"></span>
+            </a>
+            <nav data-i18n-aria-label="nav.main">
+              <div class="sidebar-section" data-i18n="nav.section_workspace"></div>
+              <ul class="side-nav">
+                <li>
+                  <a class="side-link" href="/" data-i18n-title="nav.dashboard" {% if path == '/' %}aria-current="page"{% endif %}>
+                    <i class="bi bi-speedometer2" aria-hidden="true"></i><span class="nav-label" data-i18n="nav.dashboard"></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="side-link" href="/jobs" data-i18n-title="nav.jobs"
+                     {% if path.startswith('/jobs') or path.startswith('/candidates') %}aria-current="page"{% endif %}>
+                    <i class="bi bi-briefcase" aria-hidden="true"></i><span class="nav-label" data-i18n="nav.jobs"></span>
+                  </a>
+                </li>
+              </ul>
+              <div class="sidebar-section" data-i18n="nav.section_system"></div>
+              <ul class="side-nav">
+                <li>
+                  <a class="side-link" href="/settings" data-i18n-title="nav.settings"
+                     {% if path.startswith('/settings') %}aria-current="page"{% endif %}>
+                    <i class="bi bi-gear" aria-hidden="true"></i><span class="nav-label" data-i18n="nav.settings"></span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <div class="sidebar-foot d-none d-lg-block">
+              <button type="button" class="btn btn-sm btn-outline-secondary w-100 tap-target" id="sidebar-collapse"
+                      data-i18n-aria-label="common.collapse_sidebar" data-i18n-title="common.collapse_sidebar">
+                <i class="bi bi-chevron-double-left icon-dir btn-close-icon" aria-hidden="true"></i>
+                <span class="foot-text" data-i18n="common.collapse_sidebar"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    {% endif %}
+
+    <div class="app-main">
+      {% if chrome %}
+      <header class="app-topbar">
+        <button class="topbar-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                aria-controls="sidebar" data-i18n-aria-label="common.menu" data-i18n-title="common.menu">
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+        <a class="brand d-lg-none" href="/" data-i18n-aria-label="common.app_name">
+          <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="32" height="32">
+        </a>
+        <span class="topbar-spacer"></span>
+        {{ lang_menu() }}
+        {{ theme_menu() }}
+        <div class="dropdown">
+          <button class="topbar-btn" type="button" id="user-menu-btn" data-bs-toggle="dropdown" aria-expanded="false"
+                  data-i18n-aria-label="nav.account">
+            <span class="user-avatar" aria-hidden="true">{{ (current_user.username or '?')[:1] }}</span>
+            <span class="user-meta">
+              <span>{{ current_user.username }}</span>
+              <small data-i18n="common.role_{{ current_user.role }}"></small>
+            </span>
+            <i class="bi bi-chevron-down small d-none d-md-inline" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-menu-btn">
+            <li class="px-3 py-2">
+              <div class="fw-semibold">{{ current_user.username }}</div>
+              <div class="small text-muted" data-i18n="common.role_{{ current_user.role }}"></div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" href="/logout">
+                <i class="bi bi-box-arrow-right icon-dir" aria-hidden="true"></i><span data-i18n="nav.logout"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </header>
+      {% endif %}
+
+      <main id="main" class="app-content" tabindex="-1">
+        {% if chrome %}
+        <div class="page-header">{% block page_header %}{% endblock %}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/datatables/dataTables.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/datatables/dataTables.bootstrap5.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/datatables/dataTables.responsive.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/datatables/responsive.bootstrap5.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

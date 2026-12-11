@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 
-from flask import Blueprint, Response, jsonify, redirect, render_template, request
+from flask import abort, Blueprint, Response, jsonify, redirect, render_template, request
 from flask_login import current_user
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -36,14 +36,14 @@ def job_new_page():
 @bp.get("/jobs/<int:job_id>/edit")
 def job_edit_page(job_id: int):
     if db.session.get(Job, job_id) is None:
-        return api_error("job not found", 404)
+        abort(404)
     return render_template("jobs/form.html", job_id=job_id)
 
 
 @bp.get("/jobs/<int:job_id>")
 def job_detail_page(job_id: int):
     if db.session.get(Job, job_id) is None:
-        return api_error("job not found", 404)
+        abort(404)
     return render_template("jobs/detail.html", job_id=job_id)
 
 
@@ -65,7 +65,7 @@ def parse_ids(raw: str | None) -> list[int] | None:
 @bp.get("/jobs/<int:job_id>/compare")
 def job_compare_page(job_id: int):
     if db.session.get(Job, job_id) is None:
-        return api_error("job not found", 404)
+        abort(404)
     ids = parse_ids(request.args.get("ids"))
     if ids is None or not 2 <= len(ids) <= 4:
         return redirect(f"/jobs/{job_id}")

@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% from "_macros.html" import error_body with context %}
+{% block title %}err.title_500{% endblock %}
+{% block content %}{{ error_body("exclamation-octagon", "err.title_500", "err.text_500") }}{% endblock %}

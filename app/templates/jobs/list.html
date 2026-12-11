@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}nav.jobs{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/jobs.css') }}">{% endblock %}
+
+{% block page_header %}
+<div>
+  <h1 class="page-title" data-i18n="jobs.title"></h1>
+  <p class="page-sub" data-i18n="jobs.subtitle"></p>
+</div>
+<div class="page-actions">
+  <a class="btn btn-primary tap-target" href="/jobs/new">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i><span data-i18n="jobs.new"></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card-soft jobs-toolbar mb-3">
+  <div class="btn-group jobs-tabs" role="group" data-i18n-aria-label="jobs.status_filter" id="jobs-tabs">
+    <button type="button" class="btn btn-outline-secondary" data-status="active" aria-pressed="true" data-i18n="jobs.tab_active"></button>
+    <button type="button" class="btn btn-outline-secondary" data-status="archived" aria-pressed="false" data-i18n="jobs.tab_archived"></button>
+    <button type="button" class="btn btn-outline-secondary" data-status="all" aria-pressed="false" data-i18n="jobs.tab_all"></button>
+  </div>
+  <div class="jobs-search">
+    <label class="visually-hidden" for="jobs-search" data-i18n="jobs.search_label"></label>
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input type="search" class="form-control" id="jobs-search" autocomplete="off" data-i18n-placeholder="jobs.search_placeholder">
+  </div>
+  <div class="jobs-sort">
+    <label class="visually-hidden" for="jobs-sort" data-i18n="jobs.sort"></label>
+    <select class="form-select" id="jobs-sort">
+      <option value="newest" data-i18n="jobs.sort_newest"></option>
+      <option value="title" data-i18n="jobs.sort_title"></option>
+      <option value="score" data-i18n="jobs.sort_score"></option>
+      <option value="candidates" data-i18n="jobs.sort_candidates"></option>
+    </select>
+  </div>
+</div>
+
+<div id="jobs-grid" class="jobs-grid" aria-live="polite" aria-busy="true">
+  {% for i in range(3) %}
+  <div class="job-card card-soft" aria-hidden="true">
+    <div class="skeleton skeleton-line lg" style="width:70%"></div>
+    <div class="skeleton skeleton-line" style="width:50%"></div>
+    <div class="skeleton skeleton-line" style="width:90%"></div>
+    <div class="skeleton skeleton-line" style="width:40%"></div>
+  </div>
+  {% endfor %}
+</div>
+<div id="jobs-empty" hidden></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/jobs_list.js') }}"></script>{% endblock %}

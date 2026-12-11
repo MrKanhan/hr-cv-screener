@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set bare = true %}
+{% from "_macros.html" import lang_menu, theme_menu with context %}
+{% set err_key = error if (error is string and ' ' not in error and '.' in error) else 'auth.invalid' %}
+{% block title %}auth.title{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-tools">
+    {{ lang_menu("auth-lang") }}
+    {{ theme_menu("auth-theme") }}
+  </div>
+
+  <div class="auth-card card-soft">
+    <div class="auth-brand">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="64" height="64">
+      <h1 class="h4 mb-1" data-i18n="common.app_name"></h1>
+      <p class="text-muted mb-0" data-i18n="common.tagline"></p>
+    </div>
+
+    <h2 class="h5 mt-4 mb-1" data-i18n="auth.title"></h2>
+    <p class="text-muted small" data-i18n="auth.subtitle"></p>
+
+    {% if error %}
+    <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+      <i class="bi bi-exclamation-octagon mt-1" aria-hidden="true"></i>
+      <span data-i18n="{{ err_key }}"></span>
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login" id="login-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next or '' }}">
+
+      <div class="mb-3">
+        <label class="form-label" for="username" data-i18n="auth.username"></label>
+        <input type="text" class="form-control form-control-lg" id="username" name="username" value="{{ username or '' }}"
+               autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="err-username">
+        <div class="invalid-feedback" id="err-username" data-i18n="common.required_field"></div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="password" data-i18n="auth.password"></label>
+        <div class="input-group input-group-lg has-validation">
+          <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required
+                 aria-describedby="err-password">
+          <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-pressed="false"
+                  data-i18n-aria-label="auth.show_password" data-i18n-title="auth.show_password">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+          <div class="invalid-feedback" id="err-password" data-i18n="common.required_field"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100" id="btn-login">
+        <i class="bi bi-box-arrow-in-right icon-dir" aria-hidden="true"></i><span id="btn-login-label" data-i18n="auth.submit"></span>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/login.js') }}"></script>{% endblock %}

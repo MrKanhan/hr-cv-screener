@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}job.page_title{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/datatables/dataTables.bootstrap5.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/job_detail.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="job-page" class="job-page" data-job-id="{{ job_id }}" data-static="{{ url_for('static', filename='') }}">
+
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/jobs" data-i18n="job.breadcrumb"></a></li>
+      <li class="breadcrumb-item active" aria-current="page" id="jobCrumb">…</li>
+    </ol>
+  </nav>
+
+  <!-- Header card -->
+  <section id="jobHeader" class="card-soft job-header p-3 p-md-4 mb-4" aria-live="polite">
+    <div id="jobHeaderBody"><div class="skeleton" style="height:7rem"></div></div>
+    <div class="job-actions d-flex flex-wrap gap-2 mt-3">
+      <a id="btnEdit" class="btn btn-outline-secondary tap-target" href="/jobs/{{ job_id }}/edit">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i> <span data-i18n="job.action.edit"></span>
+      </a>
+      <button type="button" id="btnReanalyze" class="btn btn-outline-primary tap-target">
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i> <span data-i18n="job.action.reanalyze"></span>
+      </button>
+      <button type="button" id="btnArchive" class="btn btn-outline-secondary tap-target">
+        <i class="bi bi-archive" aria-hidden="true"></i> <span id="btnArchiveLabel" data-i18n="job.action.archive"></span>
+      </button>
+      <div class="btn-group">
+        <a id="btnExportXlsx" class="btn btn-outline-success tap-target" href="#" download>
+          <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> <span data-i18n="job.action.export_xlsx"></span>
+        </a>
+        <a id="btnExportCsv" class="btn btn-outline-success tap-target" href="#" download>
+          <i class="bi bi-filetype-csv" aria-hidden="true"></i> <span data-i18n="job.action.export_csv"></span>
+        </a>
+      </div>
+      <button type="button" class="btn btn-primary tap-target js-compare-btn" disabled>
+        <i class="bi bi-columns-gap" aria-hidden="true"></i> <span class="js-compare-label" data-i18n="lb.compare.btn0"></span>
+      </button>
+      <button type="button" id="btnPurge" class="btn btn-outline-danger tap-target ms-auto">
+        <i class="bi bi-trash3" aria-hidden="true"></i> <span data-i18n="job.action.purge"></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="row g-4 mb-4">
+    <!-- Upload -->
+    <div class="col-12 col-xl-6">
+      <section id="uploadCard" class="card-soft p-3 p-md-4 h-100" aria-labelledby="uploadTitle">
+        <h2 id="uploadTitle" class="h5 mb-3"><i class="bi bi-cloud-arrow-up me-2" aria-hidden="true"></i><span data-i18n="upload.title"></span></h2>
+        <button type="button" id="dropZone" class="upload-zone tap-target" aria-describedby="uploadHint">
+          <i class="bi bi-file-earmark-arrow-up upload-zone-icon" aria-hidden="true"></i>
+          <span class="upload-zone-title" data-i18n="upload.drop"></span>
+          <span class="upload-zone-sub" data-i18n="upload.or_browse"></span>
+        </button>
+        <input type="file" id="fileInput" class="visually-hidden" multiple tabindex="-1"
+               accept=".pdf,.jpg,.jpeg,.png,.webp,.tif,.tiff,.docx" data-i18n-aria-label="upload.title">
+        <p id="uploadHint" class="small text-muted mt-2 mb-3"></p>
+        <ul id="uploadList" class="list-unstyled upload-list mb-0" aria-live="polite"></ul>
+      </section>
+    </div>
+
+    <!-- Live queue -->
+    <div class="col-12 col-xl-6">
+      <section id="queueCard" class="card-soft p-3 p-md-4 h-100" aria-labelledby="queueTitle">
+        <div class="d-flex align-items-center justify-content-between mb-3 gap-2">
+          <h2 id="queueTitle" class="h5 mb-0"><i class="bi bi-activity me-2" aria-hidden="true"></i><span data-i18n="job.queue.title"></span></h2>
+          <span id="queueLive" class="badge text-bg-secondary" data-i18n="job.queue.idle"></span>
+        </div>
+        <div id="queueCounters" class="queue-counters mb-3" role="list">
+          <div class="queue-step" role="listitem" data-st="queued"><span class="queue-num">0</span><span class="queue-label" data-i18n="job.queue.queued"></span></div>
+          <i class="bi bi-chevron-right queue-arrow flip-rtl icon-dir" aria-hidden="true"></i>
+          <div class="queue-step" role="listitem" data-st="extracting"><span class="queue-num">0</span><span class="queue-label" data-i18n="job.queue.extracting"></span></div>
+          <i class="bi bi-chevron-right queue-arrow flip-rtl icon-dir" aria-hidden="true"></i>
+          <div class="queue-step" role="listitem" data-st="analyzing"><span class="queue-num">0</span><span class="queue-label" data-i18n="job.queue.analyzing"></span></div>
+          <i class="bi bi-chevron-right queue-arrow flip-rtl icon-dir" aria-hidden="true"></i>
+          <div class="queue-step queue-step-done" role="listitem" data-st="done"><span class="queue-num">0</span><span class="queue-label" data-i18n="job.queue.done"></span></div>
+          <div class="queue-step queue-step-failed" role="listitem" data-st="failed"><span class="queue-num">0</span><span class="queue-label" data-i18n="job.queue.failed"></span></div>
+        </div>
+        <div id="queueFailedBar" class="d-none mb-3">
+          <button type="button" id="btnRetryFailed" class="btn btn-sm btn-outline-danger tap-target">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> <span data-i18n="job.queue.retry_all"></span>
+          </button>
+        </div>
+        <ul id="queueList" class="list-unstyled queue-list mb-0" aria-live="polite"></ul>
+        <p id="queueEmpty" class="text-muted small mb-0" data-i18n="job.queue.empty"></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <section id="leaderboard" class="card-soft p-3 p-md-4" aria-labelledby="lbTitle">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <h2 id="lbTitle" class="h5 mb-0"><i class="bi bi-trophy me-2" aria-hidden="true"></i><span data-i18n="lb.title"></span>
+        <span id="lbTotal" class="badge text-bg-secondary ms-1">0</span></h2>
+      <button type="button" class="btn btn-primary tap-target js-compare-btn" disabled>
+        <i class="bi bi-columns-gap" aria-hidden="true"></i> <span class="js-compare-label" data-i18n="lb.compare.btn0"></span>
+      </button>
+    </div>
+
+    <form id="lbFilters" class="row g-3 align-items-end mb-3" autocomplete="off" onsubmit="return false">
+      <div class="col-12 col-md-6 col-xl-3">
+        <label for="fMinScore" class="form-label small mb-1"><span data-i18n="lb.filter.min_score"></span>: <strong id="fMinScoreVal">0</strong></label>
+        <input type="range" class="form-range" id="fMinScore" min="0" max="100" step="5" value="0">
+      </div>
+      <div class="col-6 col-md-3 col-xl-2">
+        <label for="fRec" class="form-label small mb-1" data-i18n="lb.filter.recommendation"></label>
+        <select id="fRec" class="form-select">
+          <option value="" data-i18n="lb.filter.any"></option>
+          <option value="strong_hire" data-i18n="rec.strong_hire"></option>
+          <option value="interview" data-i18n="rec.interview"></option>
+          <option value="maybe" data-i18n="rec.maybe"></option>
+          <option value="reject" data-i18n="rec.reject"></option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3 col-xl-2">
+        <label for="fHr" class="form-label small mb-1" data-i18n="lb.filter.hr_status"></label>
+        <select id="fHr" class="form-select">
+          <option value="" data-i18n="lb.filter.any"></option>
+          <option value="new" data-i18n="hr.new"></option>
+          <option value="shortlisted" data-i18n="hr.shortlisted"></option>
+          <option value="rejected" data-i18n="hr.rejected"></option>
+          <option value="hired" data-i18n="hr.hired"></option>
+        </select>
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <label for="fSkill" class="form-label small mb-1" data-i18n="lb.filter.skill"></label>
+        <input type="search" id="fSkill" class="form-control" data-i18n-placeholder="lb.filter.skill_ph">
+      </div>
+      <div class="col-6 col-md-4 col-xl-2">
+        <label for="fQ" class="form-label small mb-1" data-i18n="lb.filter.search"></label>
+        <input type="search" id="fQ" class="form-control" data-i18n-placeholder="lb.filter.search_ph">
+      </div>
+      <div class="col-12 col-md-4 col-xl-1 d-flex flex-wrap align-items-center gap-2">
+        <div class="form-check form-switch mb-0">
+          <input class="form-check-input" type="checkbox" role="switch" id="fHigh">
+          <label class="form-check-label small" for="fHigh" data-i18n="lb.filter.high_flags"></label>
+        </div>
+      </div>
+      <div class="col-12">
+        <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary tap-target">
+          <i class="bi bi-x-circle" aria-hidden="true"></i> <span data-i18n="lb.filter.reset"></span>
+        </button>
+      </div>
+    </form>
+
+    <div id="lbSkeleton"></div>
+    <div id="lbEmpty" class="d-none"></div>
+
+    <div id="lbTableWrap" class="d-none d-md-block lb-off">
+      <table id="lbTable" class="table table-hover align-middle w-100">
+        <caption class="visually-hidden" data-i18n="lb.title"></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="lb-col-sel"><span class="visually-hidden" data-i18n="lb.col.select"></span></th>
+            <th scope="col" data-i18n="lb.col.rank"></th>
+            <th scope="col" data-i18n="lb.col.name"></th>
+            <th scope="col" data-i18n="lb.col.score"></th>
+            <th scope="col" data-i18n="lb.col.recommendation"></th>
+            <th scope="col" data-i18n="lb.col.flags"></th>
+            <th scope="col" data-i18n="lb.col.missing"></th>
+            <th scope="col" data-i18n="lb.col.hr_status"></th>
+            <th scope="col"><span class="visually-hidden" data-i18n="lb.col.actions"></span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div id="lbCardsWrap" class="d-md-none lb-off">
+      <div class="mb-3">
+        <label for="cardSort" class="form-label small mb-1" data-i18n="lb.sort.label"></label>
+        <select id="cardSort" class="form-select">
+          <option value="rank" data-i18n="lb.sort.rank"></option>
+          <option value="name" data-i18n="lb.sort.name"></option>
+          <option value="flags" data-i18n="lb.sort.flags"></option>
+          <option value="missing" data-i18n="lb.sort.missing"></option>
+        </select>
+      </div>
+      <div id="lbCards" class="lb-cards"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/pages/job_detail.js') }}"></script>
+{% endblock %}

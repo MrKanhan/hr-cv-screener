@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}cmp.title{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/compare.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set _ids = ids|default('') %}
+{% set ids_str = _ids if _ids is string else (_ids|join(',')) %}
+<div id="cmp-page" class="cmp-page" data-job-id="{{ job_id }}" data-ids="{{ ids_str }}" data-static="{{ url_for('static', filename='') }}">
+
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/jobs" data-i18n="job.breadcrumb"></a></li>
+      <li class="breadcrumb-item"><a href="/jobs/{{ job_id }}" id="cmpJobLink" data-i18n="cmp.back_to_job"></a></li>
+      <li class="breadcrumb-item active" aria-current="page" data-i18n="cmp.title"></li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-columns-gap me-2" aria-hidden="true"></i><span data-i18n="cmp.title"></span></h1>
+    <a class="btn btn-outline-secondary tap-target" href="/jobs/{{ job_id }}">
+      <i class="bi bi-chevron-left flip-rtl icon-dir" aria-hidden="true"></i> <span data-i18n="cmp.back_to_job"></span>
+    </a>
+  </div>
+
+  <div id="cmpLoading"><div class="skeleton" style="height:16rem"></div></div>
+  <div id="cmpEmpty" class="d-none"></div>
+
+  <div id="cmpMain" class="d-none">
+    <section class="card-soft p-3 p-md-4 mb-4" aria-labelledby="cmpRadarTitle">
+      <h2 id="cmpRadarTitle" class="h5 mb-3"><i class="bi bi-radar me-2" aria-hidden="true"></i><span data-i18n="cmp.radar"></span></h2>
+      <div class="cmp-radar-wrap"><canvas id="cmpRadar" role="img" data-i18n-aria-label="cmp.radar"></canvas></div>
+    </section>
+
+    <section class="card-soft p-0 mb-4">
+      <div class="cmp-scroll" tabindex="0" data-i18n-aria-label="cmp.title">
+        <table class="cmp-table" id="cmpTable">
+          <caption class="visually-hidden" data-i18n="cmp.title"></caption>
+          <thead id="cmpHead"></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/pages/compare.js') }}"></script>
+{% endblock %}

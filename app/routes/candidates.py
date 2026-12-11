@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import re
 
-from flask import Blueprint, Response, jsonify, render_template, request, send_file
+from flask import abort, Blueprint, Response, jsonify, render_template, request, send_file
 from flask_login import current_user
 
 from ..constants import (
@@ -40,7 +40,7 @@ def _name(c: Candidate) -> str:
 @bp.get("/candidates/<int:candidate_id>")
 def candidate_page(candidate_id: int):
     if _get(candidate_id) is None:
-        return _not_found()
+        abort(404)
     return render_template("candidates/detail.html", candidate_id=candidate_id)
 
 

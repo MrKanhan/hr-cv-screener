@@ -79,10 +79,16 @@ def create_app(overrides: dict | None = None) -> Flask:
         def handler(e):
             if request.path.startswith("/api/"):
                 return jsonify(error=getattr(e, "description", msg) if status != 500 else msg), status
+            if status in (403, 404, 500):
+                from flask import render_template
+                try:
+                    return render_template(f"errors/{status}.html"), status
+                except Exception:  # never let the error page itself fail
+                    log.exception("error page %s failed to render", status)
             return e
         return handler
 
-    for code, msg in ((400, "bad request"), (404, "not found"), (405, "method not allowed"),
+    for code, msg in ((400, "bad request"), (403, "forbidden"), (404, "not found"), (405, "method not allowed"),
                       (413, "file too large"), (500, "internal server error")):
         app.register_error_handler(code, _json_error(code, msg))
 

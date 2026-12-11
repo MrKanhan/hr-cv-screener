@@ -1,0 +1,38 @@
+/* Compare page. Logical properties only so RTL mirrors automatically. */
+.cmp-page .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+[dir="rtl"] .cmp-page .flip-rtl { transform: scaleX(-1); }
+.cmp-radar-wrap { position: relative; height: 26rem; max-width: 40rem; margin-inline: auto; }
+
+.cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--hr-radius, .75rem); }
+.cmp-scroll:focus-visible { outline: 3px solid var(--hr-primary, #2563eb); outline-offset: -3px; }
+.cmp-table { width: 100%; min-width: 40rem; border-collapse: separate; border-spacing: 0; }
+.cmp-table th, .cmp-table td { padding: .75rem .9rem; vertical-align: top; border-block-end: 1px solid var(--hr-border, #dee2e6); min-width: 12rem; }
+.cmp-table .cmp-corner, .cmp-table .cmp-row-head {
+  position: sticky; inset-inline-start: 0; z-index: 2; min-width: 8rem; max-width: 10rem;
+  background: var(--hr-surface, #fff); font-weight: 600; text-align: start;
+  border-inline-end: 1px solid var(--hr-border, #dee2e6);
+}
+.cmp-col-head { text-align: start; border-block-start: 4px solid var(--cmp-color, var(--hr-primary, #2563eb)); background: var(--hr-surface, #fff); }
+.cmp-name { font-weight: 700; text-decoration: none; }
+.cmp-name:hover { text-decoration: underline; }
+.cmp-section th { background: var(--hr-surface-2, rgba(127, 127, 127, .08)); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--hr-muted, #6c757d); position: sticky; inset-inline-start: 0; }
+.cmp-best { background: rgba(25, 135, 84, .12); box-shadow: inset 3px 0 0 var(--score-green, #198754); }
+[dir="rtl"] .cmp-best { box-shadow: inset -3px 0 0 var(--score-green, #198754); }
+.cmp-score { display: flex; align-items: center; gap: .5rem; }
+.cmp-bar { flex: 1 1 auto; height: .6rem; min-width: 4rem; }
+.cmp-score-num { min-width: 2.8rem; text-align: end; font-variant-numeric: tabular-nums; }
+.cmp-list { margin: 0; padding-inline-start: 1.1rem; font-size: .9rem; }
+.cmp-list li { margin-block-end: .3rem; }
+.lb-flag { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .55rem; border-radius: 999px; font-weight: 600; font-size: .8rem; }
+.lb-flag-low { background: rgba(13, 110, 253, .14); color: #0a58ca; }
+.lb-flag-medium { background: rgba(253, 126, 20, .18); color: #a64b00; }
+.lb-flag-high { background: rgba(220, 53, 69, .16); color: #b02a37; }
+[data-bs-theme="dark"] .lb-flag-low { color: #6ea8fe; }
+[data-bs-theme="dark"] .lb-flag-medium { color: #ffb066; }
+[data-bs-theme="dark"] .lb-flag-high { color: #ea868f; }
+
+@media (max-width: 767.98px) {
+  .cmp-table th, .cmp-table td { min-width: 11rem; }
+  .cmp-table .cmp-corner, .cmp-table .cmp-row-head { min-width: 6.5rem; max-width: 7.5rem; font-size: .85rem; }
+  .cmp-radar-wrap { height: 20rem; }
+}

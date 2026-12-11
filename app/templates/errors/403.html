@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% from "_macros.html" import error_body with context %}
+{% block title %}err.title_403{% endblock %}
+{% block content %}{{ error_body("shield-lock", "err.title_403", "err.text_403") }}{% endblock %}

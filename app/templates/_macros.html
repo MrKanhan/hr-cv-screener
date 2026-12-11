@@ -1,0 +1,57 @@
+{# Shared UI pieces. Import with context:  {% from "_macros.html" import lang_menu, theme_menu with context %} #}
+
+{% macro lang_menu(menu_id="lang-menu") %}
+<div class="dropdown">
+  <button class="topbar-btn" type="button" id="{{ menu_id }}-btn" data-bs-toggle="dropdown" aria-expanded="false"
+          data-i18n-aria-label="common.language" data-i18n-title="common.language">
+    <i class="bi bi-translate" aria-hidden="true"></i>
+    <span class="d-none d-sm-inline lang-current">{{ ui_langs[ui_lang] }}</span>
+    <i class="bi bi-chevron-down small d-none d-sm-inline" aria-hidden="true"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="{{ menu_id }}-btn" id="{{ menu_id }}">
+    {% for code, label in ui_langs.items() %}
+    <li>
+      <button type="button" class="dropdown-item" data-lang="{{ code }}" lang="{{ code }}"
+              {% if code == ui_lang %}aria-current="true"{% endif %}>
+        <span>{{ label }}</span><i class="bi bi-check2 check" aria-hidden="true"></i>
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro theme_menu(menu_id="theme-menu") %}
+<div class="dropdown">
+  <button class="topbar-btn" type="button" id="{{ menu_id }}-btn" data-bs-toggle="dropdown" aria-expanded="false"
+          data-i18n-aria-label="common.theme" data-i18n-title="common.theme">
+    <i class="bi bi-circle-half theme-icon" aria-hidden="true"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="{{ menu_id }}-btn" id="{{ menu_id }}">
+    <li><button type="button" class="dropdown-item" data-theme-pref="light">
+      <i class="bi bi-sun" aria-hidden="true"></i><span data-i18n="common.theme_light"></span><i class="bi bi-check2 check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item" data-theme-pref="dark">
+      <i class="bi bi-moon-stars" aria-hidden="true"></i><span data-i18n="common.theme_dark"></span><i class="bi bi-check2 check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item" data-theme-pref="auto">
+      <i class="bi bi-circle-half" aria-hidden="true"></i><span data-i18n="common.theme_auto"></span><i class="bi bi-check2 check" aria-hidden="true"></i></button></li>
+  </ul>
+</div>
+{% endmacro %}
+
+{# Standard page header: title (+ optional subtitle) on the start side, actions block on the end side. #}
+{% macro page_title(title_key, sub_key=None) %}
+<div>
+  <h1 class="page-title" data-i18n="{{ title_key }}"></h1>
+  {% if sub_key %}<p class="page-sub" data-i18n="{{ sub_key }}"></p>{% endif %}
+</div>
+{% endmacro %}
+
+{# Error page body used by errors/*.html #}
+{% macro error_body(icon, title_key, text_key) %}
+<div class="empty-state">
+  <div class="empty-icon"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div>
+  <h1 class="h4" data-i18n="{{ title_key }}"></h1>
+  <p data-i18n="{{ text_key }}"></p>
+  <a class="btn btn-primary tap-target" href="/"><i class="bi bi-house" aria-hidden="true"></i><span data-i18n="err.back_home"></span></a>
+</div>
+{% endmacro %}

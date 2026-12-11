@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}cand.page_title{% endblock %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/candidate.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="cand-page" class="cand-page" data-candidate-id="{{ candidate_id }}" data-static="{{ url_for('static', filename='') }}">
+
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/jobs" data-i18n="job.breadcrumb"></a></li>
+      <li class="breadcrumb-item" id="candCrumbJob"></li>
+      <li class="breadcrumb-item active" aria-current="page" id="candCrumb">…</li>
+    </ol>
+  </nav>
+
+  <div id="candLoading"><div class="skeleton" style="height:9rem"></div><div class="skeleton mt-3" style="height:14rem"></div></div>
+  <div id="candError" class="d-none"></div>
+
+  <div id="candMain" class="d-none">
+    <!-- Header -->
+    <section id="candHeader" class="card-soft p-3 p-md-4 mb-4" aria-labelledby="candName"></section>
+
+    <!-- Pipeline status (shown only when the CV is not analyzed yet) -->
+    <section id="pipelineCard" class="card-soft p-3 p-md-4 mb-4 d-none" aria-live="polite" aria-labelledby="pipelineTitle">
+      <h2 id="pipelineTitle" class="h5 mb-3"><i class="bi bi-activity me-2" aria-hidden="true"></i><span data-i18n="cand.pipeline.title"></span></h2>
+      <div id="pipelineBody"></div>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-12 col-xl-8 order-2 order-xl-1" id="analysisCol">
+        <!-- Summary -->
+        <section class="card-soft p-3 p-md-4 mb-4" id="summaryCard" aria-labelledby="summaryTitle">
+          <h2 id="summaryTitle" class="h5 mb-3"><i class="bi bi-card-text me-2" aria-hidden="true"></i><span data-i18n="cand.summary"></span></h2>
+          <p id="summaryText" class="mb-0 cand-pre-wrap" dir="auto"></p>
+        </section>
+
+        <!-- Scores + skills -->
+        <section class="card-soft p-3 p-md-4 mb-4" id="scoresCard" aria-labelledby="scoresTitle">
+          <h2 id="scoresTitle" class="h5 mb-3"><i class="bi bi-radar me-2" aria-hidden="true"></i><span data-i18n="cand.breakdown"></span></h2>
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6">
+              <div class="radar-wrap"><canvas id="radarChart" role="img" data-i18n-aria-label="cand.breakdown"></canvas></div>
+            </div>
+            <div class="col-12 col-md-6"><div id="subScoreList"></div></div>
+          </div>
+          <hr>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="cand-sec-title"><span data-i18n="cand.skills.matched"></span></div>
+              <div id="matchedSkills" class="chip-row"></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="cand-sec-title"><span data-i18n="cand.skills.missing"></span></div>
+              <div id="missingSkills" class="chip-row"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Strengths / weaknesses -->
+        <section class="row g-4 mb-4">
+          <div class="col-12 col-md-6">
+            <div class="card-soft p-3 p-md-4 h-100">
+              <h2 class="h5 mb-3 text-success-emphasis"><i class="bi bi-hand-thumbs-up me-2" aria-hidden="true"></i><span data-i18n="cand.strengths"></span></h2>
+              <ul id="strengthsList" class="cand-list cand-list-good mb-0"></ul>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="card-soft p-3 p-md-4 h-100">
+              <h2 class="h5 mb-3 text-danger-emphasis"><i class="bi bi-exclamation-diamond me-2" aria-hidden="true"></i><span data-i18n="cand.weaknesses"></span></h2>
+              <ul id="weaknessesList" class="cand-list cand-list-bad mb-0"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mistakes -->
+        <section class="card-soft p-3 p-md-4 mb-4" id="mistakesCard" aria-labelledby="mistakesTitle">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h2 id="mistakesTitle" class="h5 mb-0"><i class="bi bi-spellcheck me-2" aria-hidden="true"></i><span data-i18n="cand.mistakes"></span> <span id="mistakesCount" class="badge text-bg-secondary">0</span></h2>
+            <button type="button" id="btnMissedMistake" class="btn btn-outline-secondary btn-sm tap-target">
+              <i class="bi bi-flag" aria-hidden="true"></i> <span data-i18n="cand.mistakes.report"></span>
+            </button>
+          </div>
+          <div id="mistakesList"></div>
+        </section>
+
+        <!-- Red flags -->
+        <section class="card-soft p-3 p-md-4 mb-4" id="flagsCard" aria-labelledby="flagsTitle">
+          <h2 id="flagsTitle" class="h5 mb-1"><i class="bi bi-search me-2" aria-hidden="true"></i><span data-i18n="cand.flags.title"></span> <span id="flagsCount" class="badge text-bg-secondary">0</span></h2>
+          <p class="small text-muted mb-3" data-i18n="cand.flags.note"></p>
+          <div id="flagsList"></div>
+        </section>
+      </div>
+
+      <!-- HR actions -->
+      <aside class="col-12 col-xl-4 order-1 order-xl-2">
+        <section id="hrPanel" class="card-soft p-3 p-md-4 hr-panel" aria-labelledby="hrTitle">
+          <h2 id="hrTitle" class="h5 mb-3"><i class="bi bi-person-gear me-2" aria-hidden="true"></i><span data-i18n="cand.hr.title"></span></h2>
+
+          <div class="mb-3">
+            <div class="cand-sec-title" data-i18n="cand.hr.decision"></div>
+            <div class="btn-group hr-status-group w-100" role="group" data-i18n-aria-label="cand.hr.decision">
+              <button type="button" class="btn btn-outline-success tap-target" data-hr="shortlisted"><i class="bi bi-star" aria-hidden="true"></i> <span data-i18n="cand.hr.shortlist"></span></button>
+              <button type="button" class="btn btn-outline-danger tap-target" data-hr="rejected"><i class="bi bi-x-circle" aria-hidden="true"></i> <span data-i18n="cand.hr.reject"></span></button>
+              <button type="button" class="btn btn-outline-primary tap-target" data-hr="hired"><i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-i18n="cand.hr.hire"></span></button>
+              <button type="button" class="btn btn-outline-secondary tap-target" data-hr="new"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span data-i18n="cand.hr.reset"></span></button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="notesInput" class="cand-sec-title d-block" data-i18n="cand.hr.notes"></label>
+            <textarea id="notesInput" class="form-control" rows="4" dir="auto" data-i18n-placeholder="cand.hr.notes_ph"></textarea>
+            <button type="button" id="btnSaveNotes" class="btn btn-outline-primary btn-sm tap-target mt-2">
+              <i class="bi bi-save" aria-hidden="true"></i> <span data-i18n="cand.hr.save_notes"></span>
+            </button>
+          </div>
+
+          <div class="mb-3" id="adjustBox">
+            <div class="cand-sec-title" data-i18n="cand.hr.adjust"></div>
+            <div class="row g-2">
+              <div class="col-5">
+                <label for="adjScore" class="form-label small mb-1" data-i18n="cand.hr.adjust_score"></label>
+                <input type="number" id="adjScore" class="form-control" min="0" max="100" step="0.1" inputmode="decimal">
+              </div>
+              <div class="col-12">
+                <label for="adjReason" class="form-label small mb-1" data-i18n="cand.hr.adjust_reason"></label>
+                <textarea id="adjReason" class="form-control" rows="2" dir="auto" required></textarea>
+                <div class="invalid-feedback" id="adjError"></div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <button type="button" id="btnAdjust" class="btn btn-outline-primary btn-sm tap-target"><i class="bi bi-sliders" aria-hidden="true"></i> <span data-i18n="cand.hr.adjust_apply"></span></button>
+              <button type="button" id="btnAdjustClear" class="btn btn-outline-secondary btn-sm tap-target d-none"><i class="bi bi-eraser" aria-hidden="true"></i> <span data-i18n="cand.hr.adjust_clear"></span></button>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="btnReanalyze" class="btn btn-outline-secondary tap-target"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> <span data-i18n="cand.hr.reanalyze"></span></button>
+            <a id="btnReport" class="btn btn-outline-secondary tap-target" href="#" download><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> <span data-i18n="cand.hr.report"></span></a>
+            <button type="button" id="btnDelete" class="btn btn-outline-danger tap-target"><i class="bi bi-trash3" aria-hidden="true"></i> <span data-i18n="cand.hr.delete"></span></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Source: extracted text + original preview -->
+    <section id="sourceCard" class="card-soft p-3 p-md-4 mt-4" aria-labelledby="sourceTitle">
+      <h2 id="sourceTitle" class="h5 mb-3"><i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i><span data-i18n="cand.source.title"></span></h2>
+      <div class="src-tabs d-lg-none mb-3" role="tablist">
+        <button type="button" class="btn btn-outline-primary tap-target active" role="tab" id="tabText" aria-selected="true" aria-controls="paneText" data-pane="paneText"><span data-i18n="cand.source.text"></span></button>
+        <button type="button" class="btn btn-outline-primary tap-target" role="tab" id="tabFile" aria-selected="false" aria-controls="paneFile" data-pane="paneFile"><span data-i18n="cand.source.file"></span></button>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <div class="src-pane active" id="paneText" role="tabpanel" aria-labelledby="tabText">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <h3 class="h6 mb-0 d-none d-lg-block" data-i18n="cand.source.text"></h3>
+              <button type="button" id="btnCopyText" class="btn btn-outline-secondary btn-sm tap-target"><i class="bi bi-clipboard" aria-hidden="true"></i> <span data-i18n="cand.source.copy"></span></button>
+            </div>
+            <div id="ocrMeta" class="small text-muted mb-2"></div>
+            <pre id="rawText" class="raw-text" dir="auto" tabindex="0" data-i18n-aria-label="cand.source.text"></pre>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="src-pane" id="paneFile" role="tabpanel" aria-labelledby="tabFile">
+            <h3 class="h6 mb-2 d-none d-lg-block" data-i18n="cand.source.file"></h3>
+            <div id="filePreview" class="file-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/pages/candidate_detail.js') }}"></script>
+{% endblock %}

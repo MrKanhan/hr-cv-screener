@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}nav.dashboard{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">{% endblock %}
+
+{% block page_header %}
+<div>
+  <h1 class="page-title" data-i18n="dash.title"></h1>
+  <p class="page-sub"><span data-i18n="dash.subtitle"></span> <span class="dash-updated" id="dash-updated" aria-live="off"></span></p>
+</div>
+<div class="page-actions">
+  <button type="button" class="btn btn-outline-secondary tap-target" id="btn-refresh">
+    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span data-i18n="common.refresh"></span>
+  </button>
+  <a class="btn btn-primary tap-target" href="/jobs/new">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i><span data-i18n="jobs.new"></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="dash-error" class="alert alert-danger d-flex align-items-center gap-2" role="alert" hidden>
+  <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+  <span data-i18n="dash.load_failed"></span>
+  <button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="btn-dash-retry" data-i18n="common.retry"></button>
+</div>
+
+<div id="dash-empty" class="card-soft" hidden></div>
+
+<div id="dash-main">
+  <section id="kpi-row" class="kpi-grid" data-i18n-aria-label="dash.kpi_group" aria-busy="true">
+    {% for i in range(5) %}
+    <div class="kpi-card card-soft" aria-hidden="true">
+      <div class="skeleton kpi-icon"></div>
+      <div class="kpi-body">
+        <div class="skeleton skeleton-line" style="width:60%"></div>
+        <div class="skeleton skeleton-line lg" style="width:40%"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <div class="row g-3 mt-0">
+    <div class="col-12 col-xl-8">
+      <section class="card-soft h-100" aria-labelledby="h-dist">
+        <div class="card-head">
+          <div>
+            <h2 id="h-dist" data-i18n="dash.chart_distribution"></h2>
+            <p class="small text-muted mb-0" data-i18n="dash.chart_distribution_hint"></p>
+          </div>
+        </div>
+        <div class="card-body-pad">
+          <div class="chart-box" id="box-dist"><canvas id="chart-dist" role="img"></canvas><div class="chart-skeleton skeleton"></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <section class="card-soft h-100" aria-labelledby="h-rec">
+        <div class="card-head"><h2 id="h-rec" data-i18n="dash.chart_recommendations"></h2></div>
+        <div class="card-body-pad">
+          <div class="chart-box" id="box-rec"><canvas id="chart-rec" role="img"></canvas><div class="chart-skeleton skeleton"></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="col-12 col-md-6 col-xl-5">
+      <section class="card-soft h-100" aria-labelledby="h-skills">
+        <div class="card-head"><h2 id="h-skills" data-i18n="dash.chart_skills"></h2></div>
+        <div class="card-body-pad">
+          <div class="chart-box" id="box-skills"><canvas id="chart-skills" role="img"></canvas><div class="chart-skeleton skeleton"></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-7">
+      <section class="card-soft h-100" aria-labelledby="h-act">
+        <div class="card-head">
+          <h2 id="h-act" data-i18n="dash.activity"></h2>
+          <a class="btn btn-sm btn-ghost" href="/jobs"><span data-i18n="dash.view_jobs"></span><i class="bi bi-arrow-right icon-dir" aria-hidden="true"></i></a>
+        </div>
+        <div class="card-body-pad">
+          <ol class="activity-list list-unstyled mb-0" id="activity-list" aria-live="off">
+            <li><div class="skeleton skeleton-line" style="width:80%"></div></li>
+            <li><div class="skeleton skeleton-line" style="width:65%"></div></li>
+            <li><div class="skeleton skeleton-line" style="width:72%"></div></li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>{% endblock %}

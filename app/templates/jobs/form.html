@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}{% if job_id %}jobs.edit_title{% else %}jobs.new_title{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/jobs.css') }}">{% endblock %}
+
+{% block page_header %}
+<div>
+  <a class="btn btn-ghost btn-sm px-0 mb-1" href="{{ '/jobs/%s'|format(job_id) if job_id else '/jobs' }}">
+    <i class="bi bi-arrow-left icon-dir" aria-hidden="true"></i><span data-i18n="jobs.back_to_list"></span>
+  </a>
+  <h1 class="page-title" {% if job_id %}data-i18n="jobs.edit_title"{% else %}data-i18n="jobs.new_title"{% endif %}></h1>
+</div>
+<div class="page-actions">
+  <button type="submit" form="job-form" class="btn btn-primary tap-target" id="btn-save-top">
+    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+    <span {% if job_id %}data-i18n="jobs.save"{% else %}data-i18n="jobs.create"{% endif %}></span>
+  </button>
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="form-loading" {% if not job_id %}hidden{% endif %} class="card-soft form-section">
+  <div class="skeleton skeleton-line lg" style="width:40%"></div>
+  <div class="skeleton skeleton-line" style="width:90%"></div>
+  <div class="skeleton skeleton-line" style="width:75%"></div>
+  <div class="skeleton skeleton-line" style="width:85%"></div>
+</div>
+
+<form id="job-form" novalidate data-job-id="{{ job_id or '' }}" {% if job_id %}hidden{% endif %}>
+  <div id="form-alert" class="alert alert-danger d-flex gap-2 align-items-start" role="alert" tabindex="-1" hidden>
+    <i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span data-i18n="jobs.err_fix"></span>
+  </div>
+
+  <div class="job-form-grid">
+    <div class="job-form-main">
+      <section class="card-soft form-section" aria-labelledby="sec-basic">
+        <h2 class="form-section-title" id="sec-basic"><i class="bi bi-card-heading" aria-hidden="true"></i><span data-i18n="jobs.section_basic"></span></h2>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="f-title"><span data-i18n="jobs.f_title"></span><span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="f-title" name="title" maxlength="200" required autocomplete="off"
+                   data-i18n-placeholder="jobs.ph_title" aria-describedby="err-title">
+            <div class="invalid-feedback" id="err-title" data-i18n="jobs.err_title"></div>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="f-department" data-i18n="jobs.f_department"></label>
+            <input type="text" class="form-control" id="f-department" name="department" maxlength="150" autocomplete="off"
+                   data-i18n-placeholder="jobs.ph_department">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="f-location" data-i18n="jobs.f_location"></label>
+            <input type="text" class="form-control" id="f-location" name="location" maxlength="150" autocomplete="off"
+                   data-i18n-placeholder="jobs.ph_location">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="f-employment" data-i18n="jobs.f_employment"></label>
+            <select class="form-select" id="f-employment" name="employment_type">
+              <option value="full_time" data-i18n="emp.full_time"></option>
+              <option value="part_time" data-i18n="emp.part_time"></option>
+              <option value="contract" data-i18n="emp.contract"></option>
+              <option value="internship" data-i18n="emp.internship"></option>
+              <option value="temporary" data-i18n="emp.temporary"></option>
+            </select>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="f-years" data-i18n="jobs.f_years"></label>
+            <input type="number" class="form-control" id="f-years" name="required_years" min="0" max="60" step="0.5" value="0"
+                   inputmode="decimal" aria-describedby="err-years">
+            <div class="invalid-feedback" id="err-years" data-i18n="jobs.err_years"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-soft form-section" aria-labelledby="sec-req">
+        <h2 class="form-section-title" id="sec-req"><i class="bi bi-list-check" aria-hidden="true"></i><span data-i18n="jobs.section_requirements"></span></h2>
+        <div class="mb-3">
+          <label class="form-label" for="f-skills" data-i18n="jobs.f_skills"></label>
+          <div class="form-control tag-input" data-tags="required_skills" data-input-id="f-skills" data-hint="hint-skills"
+               data-placeholder-key="jobs.ph_skills"></div>
+          <div class="form-text" id="hint-skills" data-i18n="jobs.hint_tags"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="f-nice" data-i18n="jobs.f_nice"></label>
+          <div class="form-control tag-input" data-tags="nice_skills" data-input-id="f-nice" data-hint="hint-nice"
+               data-placeholder-key="jobs.ph_skills"></div>
+          <div class="form-text" id="hint-nice" data-i18n="jobs.hint_tags"></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="f-education" data-i18n="jobs.f_education"></label>
+            <select class="form-select" id="f-education" name="education_req">
+              <option value="any" data-i18n="edu.any"></option>
+              <option value="high_school" data-i18n="edu.high_school"></option>
+              <option value="diploma" data-i18n="edu.diploma"></option>
+              <option value="bachelor" data-i18n="edu.bachelor"></option>
+              <option value="master" data-i18n="edu.master"></option>
+              <option value="phd" data-i18n="edu.phd"></option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="f-languages" data-i18n="jobs.f_languages"></label>
+            <div class="form-control tag-input" data-tags="languages_req" data-input-id="f-languages" data-hint="hint-lang"
+                 data-placeholder-key="jobs.ph_languages" data-suggest="1"></div>
+            <div class="form-text" id="hint-lang" data-i18n="jobs.hint_tags"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-soft form-section" aria-labelledby="sec-desc">
+        <h2 class="form-section-title" id="sec-desc"><i class="bi bi-text-paragraph" aria-hidden="true"></i><span data-i18n="jobs.section_description"></span></h2>
+        <label class="form-label" for="f-description" data-i18n="jobs.f_description"></label>
+        <textarea class="form-control desc-area" id="f-description" name="description" maxlength="20000" rows="8"
+                  data-i18n-placeholder="jobs.ph_description" aria-describedby="desc-count"></textarea>
+        <div class="desc-count" id="desc-count" aria-live="off"></div>
+      </section>
+    </div>
+
+    <aside class="job-form-side">
+      <section class="card-soft form-section" aria-labelledby="sec-weights">
+        <h2 class="form-section-title" id="sec-weights"><i class="bi bi-sliders" aria-hidden="true"></i><span data-i18n="jobs.section_weights"></span></h2>
+        <p class="small text-muted" data-i18n="jobs.weights_hint"></p>
+
+        <div class="weight-row">
+          <label for="w-skills" data-i18n="jobs.w_skills"></label><output for="w-skills" id="o-skills">0%</output>
+          <input type="range" class="form-range" id="w-skills" data-weight="skills" min="0" max="100" step="1">
+        </div>
+        <div class="weight-row">
+          <label for="w-experience" data-i18n="jobs.w_experience"></label><output for="w-experience" id="o-experience">0%</output>
+          <input type="range" class="form-range" id="w-experience" data-weight="experience" min="0" max="100" step="1">
+        </div>
+        <div class="weight-row">
+          <label for="w-education" data-i18n="jobs.w_education"></label><output for="w-education" id="o-education">0%</output>
+          <input type="range" class="form-range" id="w-education" data-weight="education" min="0" max="100" step="1">
+        </div>
+        <div class="weight-row">
+          <label for="w-languages" data-i18n="jobs.w_languages"></label><output for="w-languages" id="o-languages">0%</output>
+          <input type="range" class="form-range" id="w-languages" data-weight="languages" min="0" max="100" step="1">
+        </div>
+        <div class="weight-row">
+          <label for="w-cv_quality" data-i18n="jobs.w_cv_quality"></label><output for="w-cv_quality" id="o-cv_quality">0%</output>
+          <input type="range" class="form-range" id="w-cv_quality" data-weight="cv_quality" min="0" max="100" step="1">
+        </div>
+
+        <div class="weight-total" id="weight-total">
+          <span><i class="bi bi-percent" aria-hidden="true"></i> <span data-i18n="jobs.weights_total"></span></span>
+          <span class="total-num" id="weight-total-num">0%</span>
+        </div>
+        <div class="weight-msg" id="weight-msg" role="status" aria-live="polite"></div>
+        <div class="d-flex flex-wrap gap-2 mt-1">
+          <button type="button" class="btn btn-outline-primary tap-target" id="btn-balance">
+            <i class="bi bi-distribute-vertical" aria-hidden="true"></i><span data-i18n="jobs.weights_balance"></span>
+          </button>
+          <button type="button" class="btn btn-outline-secondary tap-target" id="btn-reset-weights">
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="jobs.weights_reset"></span>
+          </button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="form-actions">
+    <a class="btn btn-outline-secondary tap-target" href="{{ '/jobs/%s'|format(job_id) if job_id else '/jobs' }}" data-i18n="common.cancel"></a>
+    <button type="submit" class="btn btn-primary tap-target" id="btn-save">
+      <i class="bi bi-check2-circle" aria-hidden="true"></i>
+      <span {% if job_id %}data-i18n="jobs.save"{% else %}data-i18n="jobs.create"{% endif %} id="btn-save-label"></span>
+    </button>
+  </div>
+  <div class="visually-hidden" id="tag-live" role="status" aria-live="polite"></div>
+</form>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/job_form.js') }}"></script>{% endblock %}

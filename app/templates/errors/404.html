@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% from "_macros.html" import error_body with context %}
+{% block title %}err.title_404{% endblock %}
+{% block content %}{{ error_body("compass", "err.title_404", "err.text_404") }}{% endblock %}
