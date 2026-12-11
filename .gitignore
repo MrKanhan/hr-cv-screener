@@ -1,8 +1,8 @@
 ﻿# secrets and local state
 .env
 *.env.local
-data/
-uploads/
+/data/
+/uploads/
 # environments
 venv/
 .venv/
@@ -23,6 +23,9 @@ Thumbs.db
 cvs_real/
 real_cvs/
 *.real.pdf
+# full raw dataset (the gzipped copy is committed; regenerate with training/generate_dataset.py)
+training/data/cvs.jsonl
+training/data/jobs.jsonl.gz
 # user-trained model versions and caches (the shipped default model is models/default/)
 models/versions/
 models/cache/

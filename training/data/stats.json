@@ -1,0 +1,366 @@
+{
+  "generator": {
+    "version": 1,
+    "seed": 42,
+    "ref_date": "2026-12-01",
+    "n_cvs": 5200,
+    "n_jobs": 120
+  },
+  "jobs": {
+    "by_lang": {
+      "en": 54,
+      "ar": 36,
+      "ckb": 30
+    },
+    "by_job_type": {
+      "accountant": 5,
+      "admin_assistant": 5,
+      "chef": 4,
+      "civil_engineer": 5,
+      "customer_service": 5,
+      "data_analyst": 5,
+      "driver": 5,
+      "electrician": 5,
+      "graphic_designer": 5,
+      "hr_officer": 5,
+      "it_support": 5,
+      "legal_officer": 4,
+      "logistics_coordinator": 4,
+      "marketing_specialist": 5,
+      "mechanical_engineer": 5,
+      "network_engineer": 4,
+      "nurse": 5,
+      "pharmacist": 5,
+      "procurement_officer": 5,
+      "project_manager": 5,
+      "receptionist": 4,
+      "sales_representative": 5,
+      "software_developer": 5,
+      "teacher": 5,
+      "translator": 5
+    },
+    "by_seniority": {
+      "mid": 32,
+      "junior": 31,
+      "lead": 14,
+      "senior": 43
+    },
+    "n_job_types": 25
+  },
+  "cvs": {
+    "by_lang": {
+      "en": 2340,
+      "ckb": 1300,
+      "ar": 1560
+    },
+    "by_lang_pct": {
+      "en": 45.0,
+      "ar": 30.0,
+      "ckb": 25.0
+    },
+    "by_job_type": {
+      "accountant": 209,
+      "admin_assistant": 226,
+      "chef": 163,
+      "civil_engineer": 208,
+      "customer_service": 201,
+      "data_analyst": 200,
+      "driver": 216,
+      "electrician": 205,
+      "graphic_designer": 210,
+      "hr_officer": 209,
+      "it_support": 207,
+      "legal_officer": 204,
+      "logistics_coordinator": 176,
+      "marketing_specialist": 217,
+      "mechanical_engineer": 203,
+      "network_engineer": 186,
+      "nurse": 233,
+      "pharmacist": 216,
+      "procurement_officer": 246,
+      "project_manager": 203,
+      "receptionist": 168,
+      "sales_representative": 223,
+      "software_developer": 214,
+      "teacher": 230,
+      "translator": 227
+    },
+    "n_job_types": 25,
+    "by_quality": {
+      "good": 1300,
+      "weak": 1040,
+      "average": 1300,
+      "unrelated": 780,
+      "excellent": 780
+    },
+    "by_recommendation": {
+      "interview": 1094,
+      "reject": 1668,
+      "maybe": 1301,
+      "strong_hire": 1137
+    },
+    "by_lang_quality": {
+      "en": {
+        "good": 585,
+        "average": 585,
+        "unrelated": 351,
+        "excellent": 351,
+        "weak": 468
+      },
+      "ar": {
+        "weak": 312,
+        "unrelated": 234,
+        "good": 390,
+        "average": 390,
+        "excellent": 234
+      },
+      "ckb": {
+        "weak": 260,
+        "good": 325,
+        "average": 325,
+        "unrelated": 195,
+        "excellent": 195
+      }
+    },
+    "cross_language": 1040,
+    "cross_language_pct": 20.0
+  },
+  "labels": {
+    "target_score_by_lang": {
+      "en": {
+        "n": 2340,
+        "mean": 58.54,
+        "std": 23.37
+      },
+      "ar": {
+        "n": 1560,
+        "mean": 58.69,
+        "std": 23.25
+      },
+      "ckb": {
+        "n": 1300,
+        "mean": 57.88,
+        "std": 23.27
+      }
+    },
+    "max_lang_mean_gap": 0.81,
+    "target_score_by_quality": {
+      "excellent": {
+        "n": 780,
+        "mean": 90.66,
+        "std": 6.09
+      },
+      "good": {
+        "n": 1300,
+        "mean": 75.57,
+        "std": 7.82
+      },
+      "average": {
+        "n": 1300,
+        "mean": 57.83,
+        "std": 8.87
+      },
+      "weak": {
+        "n": 1040,
+        "mean": 37.01,
+        "std": 10.19
+      },
+      "unrelated": {
+        "n": 780,
+        "mean": 27.13,
+        "std": 9.7
+      }
+    },
+    "target_score_by_lang_quality": {
+      "en": {
+        "excellent": 90.84,
+        "good": 75.63,
+        "average": 58.04,
+        "weak": 37.39,
+        "unrelated": 26.79
+      },
+      "ar": {
+        "excellent": 90.77,
+        "good": 75.82,
+        "average": 58.14,
+        "weak": 37.19,
+        "unrelated": 27.66
+      },
+      "ckb": {
+        "excellent": 90.21,
+        "good": 75.14,
+        "average": 57.08,
+        "weak": 36.13,
+        "unrelated": 27.11
+      }
+    },
+    "sub_scores_mean_by_lang": {
+      "en": {
+        "skills": 42.43,
+        "experience": 58.95,
+        "education": 70.8,
+        "languages": 87.86,
+        "cv_quality": 91.77
+      },
+      "ar": {
+        "skills": 42.41,
+        "experience": 58.87,
+        "education": 72.11,
+        "languages": 87.7,
+        "cv_quality": 91.64
+      },
+      "ckb": {
+        "skills": 42.44,
+        "experience": 58.88,
+        "education": 69.3,
+        "languages": 85.52,
+        "cv_quality": 91.86
+      }
+    },
+    "recommendation_by_lang": {
+      "en": {
+        "interview": 488,
+        "reject": 760,
+        "strong_hire": 517,
+        "maybe": 575
+      },
+      "ar": {
+        "maybe": 397,
+        "reject": 485,
+        "interview": 326,
+        "strong_hire": 352
+      },
+      "ckb": {
+        "reject": 423,
+        "strong_hire": 268,
+        "maybe": 329,
+        "interview": 280
+      }
+    },
+    "recommendation_by_quality": {
+      "excellent": {
+        "strong_hire": 741,
+        "interview": 39
+      },
+      "good": {
+        "interview": 787,
+        "strong_hire": 391,
+        "reject": 1,
+        "maybe": 121
+      },
+      "average": {
+        "reject": 108,
+        "maybe": 922,
+        "interview": 265,
+        "strong_hire": 5
+      },
+      "weak": {
+        "reject": 816,
+        "maybe": 221,
+        "interview": 3
+      },
+      "unrelated": {
+        "reject": 743,
+        "maybe": 37
+      }
+    }
+  },
+  "issues": {
+    "pct_cvs_with_issues": 36.8,
+    "pct_cvs_with_issues_by_lang": {
+      "en": 36.8,
+      "ar": 36.9,
+      "ckb": 36.8
+    },
+    "pct_cvs_with_issues_by_quality": {
+      "excellent": 11.9,
+      "good": 30.1,
+      "average": 42.0,
+      "weak": 55.0,
+      "unrelated": 40.0
+    },
+    "pct_with_red_flag": 22.7,
+    "by_code": {
+      "spelling": {
+        "items": 793,
+        "cvs": 450,
+        "pct_cvs": 8.65
+      },
+      "grammar": {
+        "items": 293,
+        "cvs": 293,
+        "pct_cvs": 5.63
+      },
+      "formatting": {
+        "items": 108,
+        "cvs": 108,
+        "pct_cvs": 2.08
+      },
+      "missing_section": {
+        "items": 220,
+        "cvs": 220,
+        "pct_cvs": 4.23
+      },
+      "missing_contact": {
+        "items": 64,
+        "cvs": 64,
+        "pct_cvs": 1.23
+      },
+      "email_invalid": {
+        "items": 161,
+        "cvs": 161,
+        "pct_cvs": 3.1
+      },
+      "phone_invalid": {
+        "items": 174,
+        "cvs": 174,
+        "pct_cvs": 3.35
+      },
+      "date_overlap": {
+        "items": 112,
+        "cvs": 112,
+        "pct_cvs": 2.15
+      },
+      "timeline_gap": {
+        "items": 133,
+        "cvs": 133,
+        "pct_cvs": 2.56
+      },
+      "experience_mismatch": {
+        "items": 196,
+        "cvs": 196,
+        "pct_cvs": 3.77
+      },
+      "seniority_mismatch": {
+        "items": 107,
+        "cvs": 107,
+        "pct_cvs": 2.06
+      },
+      "inflated_title": {
+        "items": 89,
+        "cvs": 89,
+        "pct_cvs": 1.71
+      },
+      "skill_without_evidence": {
+        "items": 411,
+        "cvs": 308,
+        "pct_cvs": 5.92
+      },
+      "degree_dates_impossible": {
+        "items": 117,
+        "cvs": 117,
+        "pct_cvs": 2.25
+      },
+      "contact_inconsistent": {
+        "items": 194,
+        "cvs": 194,
+        "pct_cvs": 3.73
+      },
+      "unrealistic_claim": {
+        "items": 160,
+        "cvs": 160,
+        "pct_cvs": 3.08
+      }
+    }
+  }
+}
