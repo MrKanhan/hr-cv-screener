@@ -67,7 +67,14 @@ def _user_id():
 @bp.get("/status")
 @admin_required
 def status():
+    """Informational: when the local model is unavailable this still answers 200 with available=false, so the
+    Settings page can explain why instead of logging a failed request."""
     res, err = _call("status")
+    if err is not None and err.status_code == 503:
+        body = err.get_json(silent=True) or {}
+        return {"available": False, "reason": body.get("reason") or body.get("error"), "active_version": None,
+                "feedback": {"total": 0, "pending": 0, "by_type": {}}, "auto_retrain": False,
+                "auto_retrain_every": 50, "embedding_model": "", "ollama": {"available": False, "models": []}}
     return err if err else res
 
 

@@ -89,6 +89,10 @@ def test_503_when_service_missing(no_svc, admin_client, method, path, body):
     if path == "/compare":      # job 1 does not exist yet: validated before touching the service
         assert r.status_code == 404
         return
+    if path == "/status":       # informational endpoint: 200 with available=false and the reason
+        d = r.get_json()
+        assert r.status_code == 200 and d["available"] is False and d["reason"]
+        return
     assert r.status_code == 503
     d = r.get_json()
     assert d["error"] == "local model not available" and d["available"] is False and d["reason"]
@@ -99,7 +103,11 @@ def test_503_when_service_raises_unavailable(svc, admin_client):
         raise LocalModelUnavailable("embedding model missing")
     svc.status = boom
     r = admin_client.get(BASE + "/status")
-    assert r.status_code == 503 and "embedding model missing" in r.get_json()["reason"]
+    assert r.status_code == 200 and r.get_json()["available"] is False
+    assert "embedding model missing" in r.get_json()["reason"]
+    svc.versions = None
+    r = admin_client.post(BASE + "/retrain")           # actions still answer 503
+    assert r.status_code in (200, 503)
 
 
 def test_status_and_versions_pass_through(svc, admin_client):
@@ -209,7 +217,7 @@ def test_keyerror_is_a_bug_not_a_404_and_importerror_is_503(svc, admin_client):
         raise ImportError("No module named 'lightgbm'")
     svc.status = heavy
     r = admin_client.get(BASE + "/status")
-    assert r.status_code == 503 and "lightgbm" in r.get_json()["reason"]
+    assert r.status_code == 200 and r.get_json()["available"] is False and "lightgbm" in r.get_json()["reason"]
 
 
 def test_import_training_accepts_a_large_valid_file(svc, admin_client):

@@ -1253,3 +1253,8 @@ table.dataTable.table > tbody > tr > * {
     padding: 1.5rem 1.15rem;
   }
 }
+
+/* ---- Wide tables never push the page wider than the viewport --------------- */
+.dt-container { max-width: 100%; }
+.dt-layout-table,
+#lbTableWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
