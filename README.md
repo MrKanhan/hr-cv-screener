@@ -44,8 +44,8 @@ English | [العربية](README.ar.md) | [کوردی](README.ckb.md)
     <td width="50%"><img src="docs/screenshots/rtl-kurdish.png" alt="Kurdish Sorani right-to-left interface" width="100%"><br><sub><b>Kurdish (Sorani)</b> - right-to-left interface; the analysis itself is written in Sorani.</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/screenshots/local-model.png" alt="Local model settings" width="100%"><br><sub><b>Local model</b> - versions with rollback, retraining from HR feedback, comparison with cloud AI, fairness check.</sub></td>
     <td width="50%"><img src="docs/screenshots/mobile.png" alt="Mobile layout" width="100%"><br><sub><b>Mobile</b> - responsive layout; the leaderboard turns into cards.</sub></td>
-    <td width="50%"></td>
   </tr>
 </table>
 
@@ -90,6 +90,7 @@ English | [العربية](README.ar.md) | [کوردی](README.ckb.md)
 
 - The default local model is trained on **synthetic data**. Its held-out metrics measure how well it fits the generator, not real-world hiring accuracy. Treat its scores as a first-pass aid and retrain it on your own HR feedback.
 - There is **no official Tesseract model for Kurdish Sorani** (`ckb`). The app uses Tesseract's generic Arabic-script model for `ckb` and sends Sorani scans to the vision fallback when a cloud vision model is available. Without one, Sorani OCR text can contain misread letters (for example ە read as ه, ڕ as ر).
+- The local model scores CVs written in a different language from the job description 2-4 points lower on average (measured on the synthetic test set). Check the fairness report by CV language before relying on it for mixed-language hiring.
 - The Arabic and Kurdish UI translations were machine-assisted and would benefit from review by native speakers. Pull requests are welcome.
 - Free OpenRouter models change over time and can be rate-limited or unavailable in your region. The app retries and falls back (see [Using free OpenRouter models](#using-free-openrouter-models)), but free capacity is not guaranteed.
 - The app is a decision-support tool for HR. It does not decide who is hired and it should not be the only input to a hiring decision.
@@ -202,6 +203,20 @@ python manage.py download-models
 python run.py
 ```
 
+### Docker
+
+Every release is published as a container image on GitHub Packages. It already contains Tesseract (English, Arabic and the Arabic-script model used for Kurdish), the trained local model and the embedding model, so nothing else needs to be installed or downloaded:
+
+```bash
+docker run -d --name hr-cv-screener -p 5000:5000 \
+  -v hrcv-data:/app/data -v hrcv-uploads:/app/uploads -v hrcv-models:/app/models/versions \
+  -e ADMIN_PASSWORD=choose-a-strong-password \
+  -e OPENROUTER_API_KEY=sk-or-v1-... \
+  ghcr.io/mrkanhan/hr-cv-screener:latest
+```
+
+Open http://localhost:5000 and log in as `admin`. The three volumes keep the database and generated secrets (`/app/data`, including `.env`), the uploaded CVs and your retrained model versions across upgrades. `OPENROUTER_API_KEY` is optional: you can also add keys later under Settings → AI providers, or use only the offline Local model. To build the image yourself: `docker build -t hr-cv-screener .`
+
 ### Install Tesseract OCR
 
 | OS | Command |
@@ -229,7 +244,7 @@ Settings are read from `.env` in the project root. The app creates the file on f
 | `TESSERACT_CMD` | auto-detected | Full path to `tesseract` / `tesseract.exe` if it is not on `PATH`. |
 | `TESSDATA_PREFIX` | `data/tessdata` | Folder containing the `.traineddata` files. |
 
-Advanced: `DATA_DIR`, `UPLOAD_DIR` and `MODELS_DIR` move the data, upload and model folders (defaults `data/`, `uploads/`, `models/`). Day-to-day options (language, theme, maximum file size, OCR languages and confidence threshold, temperature, active provider and model, number of worker threads) live in the Settings page and are stored in the database.
+Advanced: `DATA_DIR`, `UPLOAD_DIR` and `MODELS_DIR` move the data, upload and model folders (defaults `data/`, `uploads/`, `models/`), and `ENV_FILE` moves the `.env` file itself (the Docker image uses `/app/data/.env` so the secrets live on the data volume). Day-to-day options (language, theme, maximum file size, OCR languages and confidence threshold, temperature, active provider and model, number of worker threads) live in the Settings page and are stored in the database.
 
 The Flask development server is used on purpose and is meant for a single machine or a trusted LAN. For wider deployment, put it behind a reverse proxy with HTTPS and review the settings above.
 
@@ -277,10 +292,20 @@ Held-out metrics of the shipped default model (`models/default/metrics.json`, wi
 <!-- METRICS:START -->
 | Metric | Held-out value |
 |---|---|
-| Score MAE (0-100) | TBD |
-| Recommendation accuracy | TBD |
-| Red-flag precision | TBD |
-| Red-flag recall | TBD |
+| Score MAE (0-100) | 4.46 |
+| Recommendation accuracy | 81.3 % |
+| Red-flag precision | 1.00 |
+| Red-flag recall | 0.96 |
+
+By CV language (same held-out set):
+
+| CV language | CVs | Score MAE | Recommendation accuracy |
+|---|---|---|---|
+| English | 468 | 4.34 | 81.0 % |
+| Arabic | 312 | 4.01 | 82.7 % |
+| Kurdish (Sorani) | 260 | 5.20 | 80.0 % |
+
+Trained on 4,160 and tested on 1,040 synthetic CVs (stratified by language and quality). CVs written in a *different* language from the job description are scored 2-4 points too low on average (mean error English -3.8, Arabic -2.3, Kurdish -3.3), while same-language CVs are within +2. Kurdish has the highest error and the weakest cross-language similarity. Full numbers, per-issue precision/recall and feature importances are in [`models/default/metrics.json`](models/default/metrics.json) and [`models/default/model_card.md`](models/default/model_card.md).
 <!-- METRICS:END -->
 
 These numbers are measured on a held-out part of the **synthetic** dataset. See [Known limitations](#known-limitations).
