@@ -18,7 +18,7 @@
 | `GET /jobs/<id>` | `jobs/detail.html` | upload zone + live queue + leaderboard + filters + export + compare |
 | `GET /jobs/<id>/compare?ids=1,2,3` | `candidates/compare.html` | 2-4 ids |
 | `GET /candidates/<id>` | `candidates/detail.html` | radar chart, skills chips, flags, text + file preview, HR actions |
-| `GET /settings` | `settings/index.html` | tabs: General, AI providers, OCR, Local model, Users, Privacy |
+| `GET /settings` | `settings/index.html` | tabs: General, AI providers, OCR, Local model, Users (admin only) + My account (change own password) and Privacy (everyone; hr users see only these two) |
 All templates `{% extends "base.html" %}`. `base.html` (owner: frontend) provides the sidebar, navbar, language switcher,
 theme toggle, toasts and loads vendor assets from `static/vendor/`. Page routes live in the same blueprint modules
 that own the APIs (`routes/dashboard.py` etc.) and only call `render_template(name, **ids)` – data is fetched by JS.
@@ -37,8 +37,9 @@ that own the APIs (`routes/dashboard.py` etc.) and only call `render_template(na
   (`env_key` = true for openrouter when OPENROUTER_API_KEY comes from .env; the key itself is never sent.)
 * `PUT /api/providers/<name>` `{api_key?, base_url?, model?}` – empty string `api_key` keeps the old key; `{"clear_key": true}` removes it.
 * `POST /api/providers/<name>/test` → `{ok: bool, message: str}` (uses stored/entered config; optional body overrides `{api_key, base_url, model}` for testing before saving)
-* `GET /api/providers/openrouter/models?refresh=0|1` → `{"free_only": bool, "models": [{"id","name","vision","free","context_length"}], "fetched_at"}` (free text models only while `free_only`; with it off all text models, paid ones flagged `free:false`)
-* `PUT /api/providers/active` `{provider, model, free_only?, fallback_models?: [ids]}` → active block. With `free_only` true and a paid model → `400`.
+* `GET /api/providers/openrouter/models?refresh=0|1[&free_only=0|1]` (optional `free_only` overrides the saved switch so the UI can preview it) → `{"free_only": bool, "models": [{"id","name","vision","free","context_length"}], "fetched_at"}` (free text models only while `free_only`; with it off all text models, paid ones flagged `free:false`)
+* `PUT /api/providers/active` `{provider, model, free_only?, fallback_models?: [ids]}` → active block. With `free_only` true and a paid model (selected or in `fallback_models`, unknown ids count as paid) → `400 {"error": "prov.paid_blocked"}` (the error is an i18n key; the UI translates it). `PUT /api/settings` applies the same check when it changes `active_*`, `free_only` or `fallback_models`.
+* All `/api/providers*` and `/api/ocr/status` are admin-only (403 for hr). `POST /api/providers/<name>/test` always answers 200 `{ok, message}`; keys are scrubbed from `message`. `PUT /api/settings` answers 400 for unknown keys / out-of-range values and 403 when a non-admin sends anything but `language`.
 * `GET /api/ocr/status` → `{tesseract: bool, version, langs_requested, langs_resolved, langs_available: [..], note}` (for the Settings → OCR tab)
 
 ## Jobs  (`routes/jobs.py`)
@@ -74,6 +75,7 @@ Job object: `{id, title, department, location, employment_type, required_years, 
 * `GET /api/dashboard` → `{"totals": {"jobs","active_jobs","cvs_total","cvs_processed","cvs_queue","cvs_failed","avg_score","shortlisted"}, "score_distribution": [{"job_id","job_title","buckets":[0-39,40-59,60-79,80-100 counts]}], "recommendations": {"strong_hire":n,"interview":n,"maybe":n,"reject":n}, "missing_skills": [{"skill","count"}] (top 10), "activity": [{"id","action","params","created_at","user"}] (latest 20)}`
 
 ## Local model  (`routes/local_model.py`, admin; implemented against `app/services/local/*`)
+* When `services/local/service.py` cannot be imported (or raises `LocalModelUnavailable`) every endpoint below answers `503 {"error": "local model not available", "available": false, "reason": "..."}`. Facade `LookupError` -> 404, `ValueError` -> 400. `POST compare` also validates `job_id` (404 when the job does not exist). Import limit: 20 MB (413).
 * `GET /api/local-model/status` → `{"available": bool, "reason": str|null, "active_version": {...}|null, "feedback": {"total": n, "pending": n, "by_type": {...}}, "auto_retrain": bool, "auto_retrain_every": n, "embedding_model": str, "ollama": {"available": bool, "models": [...]}}`
 * `POST /api/local-model/retrain` → `{task_id}` · `GET /api/tasks/<id>` → `{id, kind, status: running|done|failed, progress, message, result}`
 * `GET /api/local-model/versions` → `[{id, version, kind, created_at, n_synthetic, n_feedback, is_active, metrics}]` · `POST /api/local-model/versions/<id>/activate` (roll back)
@@ -87,3 +89,23 @@ Files `app/static/i18n/{en,ar,ckb}.json` – flat dot-keys (`"jobs.title": "..."
 (a test enforces it, and that every `data-i18n*` key used in templates/JS exists). Use `data-i18n="key"`,
 `data-i18n-placeholder`, `data-i18n-title`; dynamic strings via `t('key', {param})`. API enums are translated through keys
 like `rec.strong_hire`, `sev.high`, `status.queued`, `hr.shortlisted`, `flag.date_overlap`, `mistake.spelling`.
+
+## Implementation notes (routes-core: auth, dashboard, jobs, candidates, api, export)
+* `GET /api/jobs` without `status` returns **all** jobs (active + archived); pass `status=active` for the active ones.
+* Leaderboard `rank` is the **absolute** position among all done candidates of the job (it does not change when filters
+  hide rows), so it equals `rank` in `GET /api/candidates/<id>`. `name` falls back to the file name stem.
+* `GET /api/jobs/<id>/status` lists every candidate of the job (cheap column-only query), not only the unfinished ones.
+* Upload errors: `{error, reason}`; a duplicate also carries `candidate_id` of the existing CV. Status codes: too_large 413,
+  empty 400, corrupt 400, unsupported_type 415, duplicate 409. Stored name = random 32-hex + extension (by magic bytes).
+* Reanalyze (job or single candidate) keeps `raw_text`; the worker re-extracts only when `raw_text` is empty (failed CVs).
+  `POST /api/candidates/<id>/retry|reanalyze` on a CV that is currently `extracting|analyzing` -> `409`.
+* Responses: job delete/candidate delete `{ok:true}`; purge `{removed:n}`; `status` and `score-adjust` return the full
+  candidate detail; `notes` returns `{notes}`; `feedback` returns `201 {ok, id}`. Setting the same `hr_status` twice
+  records no second Feedback row. Candidate detail also has a convenience `name` field.
+* Users: `PUT /api/users/<id>` refuses to demote/deactivate the last active admin or to deactivate yourself;
+  usernames are `[A-Za-z0-9_.@-]{3,80}` (case-insensitive unique); passwords >= 8 characters.
+* Exports neutralise spreadsheet formula injection (cells starting with `= + - @` get a leading apostrophe).
+* PDF report: rendered with PyMuPDF's HTML engine (Story) + bundled Vazirmatn fonts instead of reportlab, because
+  Vazirmatn has no presentation-form glyphs for the Kurdish letters (ڕ ڵ ێ ە) so `arabic_reshaper` + reportlab cannot
+  join them; MuPDF shapes (HarfBuzz) and reorders bidi text itself.
+* `GET /api/tasks/<id>` lives in `routes/api.py` (reads `models.TaskRun`).

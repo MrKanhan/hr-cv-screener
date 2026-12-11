@@ -19,6 +19,14 @@ def app(tmp_path):
         "DATA_DIR": tmp_path / "data",
         "SERVER_NAME": "localhost",
     })
+    from flask import g, request_started
+
+    def _reset_login_cache(sender, **extra):
+        # the fixture keeps one app context open, so flask.g survives between requests; drop Flask-Login's
+        # cached user so admin_client and hr_client can be used in the same test
+        g.pop("_login_user", None)
+
+    request_started.connect(_reset_login_cache, app)
     with app.app_context():
         yield app
         _db.session.remove()
