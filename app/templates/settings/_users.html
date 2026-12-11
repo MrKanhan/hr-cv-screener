@@ -1,0 +1,65 @@
+<div class="card card-soft settings-card">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h5 card-title mb-0" data-i18n="users.title"></h2>
+      <button type="button" class="btn btn-primary tap-target" id="userAddBtn">
+        <i class="bi bi-person-plus" aria-hidden="true"></i> <span data-i18n="users.add"></span>
+      </button>
+    </div>
+    <div id="usersBox" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="userForm" novalidate autocomplete="off">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="userModalTitle" data-i18n="users.add"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria-label="settings.close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="newUsername" class="form-label" data-i18n="users.username"></label>
+          <input id="newUsername" class="form-control" maxlength="80" autocomplete="off" dir="ltr" required>
+        </div>
+        <div class="mb-3">
+          <label for="newPassword" class="form-label" data-i18n="users.password"></label>
+          <input id="newPassword" type="password" class="form-control" minlength="8" autocomplete="new-password" required>
+          <div class="form-text" data-i18n="users.password_rules"></div>
+        </div>
+        <div class="mb-1">
+          <label for="newRole" class="form-label" data-i18n="users.role"></label>
+          <select id="newRole" class="form-select">
+            <option value="hr" data-i18n="users.role_hr"></option>
+            <option value="admin" data-i18n="users.role_admin"></option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary tap-target" data-bs-dismiss="modal" data-i18n="settings.cancel"></button>
+        <button type="submit" class="btn btn-primary tap-target" id="userSave" data-i18n="users.create"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="resetForm" novalidate autocomplete="off">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="resetModalTitle" data-i18n="users.reset_password"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria-label="settings.close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-3"><span data-i18n="users.reset_for"></span> <strong id="resetUserName" dir="auto"></strong></p>
+        <label for="resetPassword" class="form-label" data-i18n="users.new_password"></label>
+        <input id="resetPassword" type="password" class="form-control" minlength="8" autocomplete="new-password" required>
+        <div class="form-text" data-i18n="users.password_rules"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary tap-target" data-bs-dismiss="modal" data-i18n="settings.cancel"></button>
+        <button type="submit" class="btn btn-primary tap-target" id="resetSave" data-i18n="users.reset_password"></button>
+      </div>
+    </form>
+  </div>
+</div>

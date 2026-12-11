@@ -1,0 +1,42 @@
+/* Settings page. Logical properties only so RTL mirrors automatically. */
+.settings-page .settings-card { border-radius: var(--hr-radius, .75rem); }
+.settings-page .settings-narrow { max-width: 34rem; }
+.settings-page .settings-num { max-width: 7rem; flex: 0 0 auto; }
+.settings-page .settings-tabs { overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
+.settings-page .settings-tabs .nav-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+.settings-page .tap-target-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
+.settings-page .tap-target-check .form-check-input { margin-inline: 0; }
+.settings-page .settings-list { padding-inline-start: 1.25rem; }
+.settings-page .settings-list li { margin-bottom: .5rem; }
+.settings-page .chart-box { position: relative; height: 240px; }
+.settings-page .key-masked { font-family: var(--bs-font-monospace, monospace); direction: ltr; unicode-bidi: isolate; }
+.settings-page [dir="ltr"], .settings-page .ltr { unicode-bidi: isolate; }
+.settings-page .prov-card.is-active { border-color: var(--hr-primary, var(--bs-primary)); box-shadow: 0 0 0 1px var(--hr-primary, var(--bs-primary)); }
+.settings-page .test-result:empty { display: none; }
+.settings-page .metric { min-width: 7rem; }
+.settings-page .metric .metric-value { font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.settings-page .chip { display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px;
+  background: var(--hr-surface-2, var(--bs-tertiary-bg)); border: 1px solid var(--hr-border, var(--bs-border-color)); }
+
+/* model picker */
+.settings-page .mp-menu { max-height: 22rem; overflow: hidden; }
+.settings-page .mp-list { max-height: 16rem; overflow-y: auto; }
+.settings-page .mp-item { display: flex; align-items: center; gap: .5rem; white-space: normal; min-height: 44px; text-align: start; }
+.settings-page .mp-item .mp-id { display: block; font-size: .75rem; color: var(--hr-muted, var(--bs-secondary-color)); direction: ltr; text-align: start; }
+.settings-page .mp-item.active { font-weight: 600; }
+.settings-page .mp-item[disabled], .settings-page .mp-item.disabled { opacity: .55; }
+
+/* users: table on desktop, cards on small screens */
+@media (max-width: 767.98px) {
+  .settings-page .btn, .settings-page .form-control, .settings-page .form-select { min-height: 44px; }
+  .settings-page .stack-table thead { display: none; }
+  .settings-page .stack-table, .settings-page .stack-table tbody, .settings-page .stack-table tr,
+  .settings-page .stack-table td { display: block; width: 100%; }
+  .settings-page .stack-table tr { border: 1px solid var(--hr-border, var(--bs-border-color)); border-radius: .5rem;
+    margin-bottom: .75rem; padding: .5rem .75rem; background: var(--hr-surface, transparent); }
+  .settings-page .stack-table td { border: 0; padding: .3rem 0; display: flex; justify-content: space-between;
+    gap: 1rem; align-items: center; text-align: end; }
+  .settings-page .stack-table td::before { content: attr(data-label); font-weight: 600; text-align: start; flex: 0 0 auto; }
+  .settings-page .stack-table td.actions { justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+  .settings-page .stack-table td.actions::before { display: none; }
+}

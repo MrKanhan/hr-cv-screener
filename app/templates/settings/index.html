@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/settings.css') }}">
+{% endblock %}
+
+{% block page_header %}
+<h1 class="h3 mb-0" data-i18n="settings.title"></h1>
+<p class="text-body-secondary mb-0" data-i18n="settings.subtitle"></p>
+{% endblock %}
+
+{% block content %}
+{% set is_admin = current_user.is_authenticated and current_user.is_admin %}
+<div id="settingsPage" class="settings-page" data-admin="{{ 1 if is_admin else 0 }}">
+
+  {# Tabs: nav-tabs from md up, a select on small screens #}
+  <div class="d-md-none mb-3">
+    <label for="tabSelect" class="form-label visually-hidden" data-i18n="settings.section"></label>
+    <select id="tabSelect" class="form-select form-select-lg" data-i18n-aria-label="settings.section">
+      {% if is_admin %}
+      <option value="general" data-i18n="settings.tab_general"></option>
+      <option value="providers" data-i18n="settings.tab_providers"></option>
+      <option value="ocr" data-i18n="settings.tab_ocr"></option>
+      <option value="local" data-i18n="settings.tab_local"></option>
+      <option value="users" data-i18n="settings.tab_users"></option>
+      {% endif %}
+      <option value="account" data-i18n="settings.tab_account"></option>
+      <option value="privacy" data-i18n="settings.tab_privacy"></option>
+    </select>
+  </div>
+
+  <ul class="nav nav-tabs settings-tabs d-none d-md-flex flex-nowrap mb-4" id="settingsTabs" role="tablist">
+    {% if is_admin %}
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-general" data-bs-toggle="tab" data-bs-target="#pane-general" data-tab="general"
+              type="button" role="tab" aria-controls="pane-general" aria-selected="false">
+        <i class="bi bi-sliders" aria-hidden="true"></i> <span data-i18n="settings.tab_general"></span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-providers" data-bs-toggle="tab" data-bs-target="#pane-providers" data-tab="providers"
+              type="button" role="tab" aria-controls="pane-providers" aria-selected="false">
+        <i class="bi bi-cloud-check" aria-hidden="true"></i> <span data-i18n="settings.tab_providers"></span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-ocr" data-bs-toggle="tab" data-bs-target="#pane-ocr" data-tab="ocr"
+              type="button" role="tab" aria-controls="pane-ocr" aria-selected="false">
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i> <span data-i18n="settings.tab_ocr"></span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-local" data-bs-toggle="tab" data-bs-target="#pane-local" data-tab="local"
+              type="button" role="tab" aria-controls="pane-local" aria-selected="false">
+        <i class="bi bi-cpu" aria-hidden="true"></i> <span data-i18n="settings.tab_local"></span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-users" data-bs-toggle="tab" data-bs-target="#pane-users" data-tab="users"
+              type="button" role="tab" aria-controls="pane-users" aria-selected="false">
+        <i class="bi bi-people" aria-hidden="true"></i> <span data-i18n="settings.tab_users"></span></button>
+    </li>
+    {% endif %}
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-account" data-bs-toggle="tab" data-bs-target="#pane-account" data-tab="account"
+              type="button" role="tab" aria-controls="pane-account" aria-selected="false">
+        <i class="bi bi-person-lock" aria-hidden="true"></i> <span data-i18n="settings.tab_account"></span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-privacy" data-bs-toggle="tab" data-bs-target="#pane-privacy" data-tab="privacy"
+              type="button" role="tab" aria-controls="pane-privacy" aria-selected="false">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i> <span data-i18n="settings.tab_privacy"></span></button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    {% if is_admin %}
+    <div class="tab-pane fade" id="pane-general" role="tabpanel" aria-labelledby="tab-general" tabindex="0">
+      {% include "settings/_general.html" %}
+    </div>
+    <div class="tab-pane fade" id="pane-providers" role="tabpanel" aria-labelledby="tab-providers" tabindex="0">
+      {% include "settings/_providers.html" %}
+    </div>
+    <div class="tab-pane fade" id="pane-ocr" role="tabpanel" aria-labelledby="tab-ocr" tabindex="0">
+      {% include "settings/_ocr.html" %}
+    </div>
+    <div class="tab-pane fade" id="pane-local" role="tabpanel" aria-labelledby="tab-local" tabindex="0">
+      {% include "settings/_local.html" %}
+    </div>
+    <div class="tab-pane fade" id="pane-users" role="tabpanel" aria-labelledby="tab-users" tabindex="0">
+      {% include "settings/_users.html" %}
+    </div>
+    {% endif %}
+    <div class="tab-pane fade" id="pane-account" role="tabpanel" aria-labelledby="tab-account" tabindex="0">
+      {% include "settings/_account.html" %}
+    </div>
+    <div class="tab-pane fade" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy" tabindex="0">
+      {% include "settings/_privacy.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/settings.js') }}"></script>
+{% if current_user.is_authenticated and current_user.is_admin %}
+<script src="{{ url_for('static', filename='js/pages/settings_providers.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/settings_ocr.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/settings_local.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/settings_users.js') }}"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/pages/settings_boot.js') }}"></script>
+{% endblock %}

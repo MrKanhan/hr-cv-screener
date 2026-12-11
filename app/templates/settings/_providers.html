@@ -1,0 +1,73 @@
+<div class="alert alert-info d-flex gap-3 align-items-start" role="note">
+  <i class="bi bi-shield-lock fs-4" aria-hidden="true"></i>
+  <div>
+    <strong data-i18n="prov.privacy_title"></strong>
+    <div data-i18n="prov.privacy_text"></div>
+  </div>
+</div>
+
+<div class="card card-soft settings-card mb-4">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-3" data-i18n="prov.active_title"></h2>
+    <div id="activeSkeleton"></div>
+    <div id="activeFields" class="row g-3 d-none">
+      <div class="col-12 col-md-5">
+        <label for="activeProvider" class="form-label" data-i18n="prov.active_provider"></label>
+        <select id="activeProvider" class="form-select"></select>
+      </div>
+      <div class="col-12 col-md-7">
+        <label for="activeModelInput" class="form-label" id="activeModelLabel" data-i18n="prov.active_model"></label>
+        <div id="activeModelWrap"></div>
+        <div class="form-text" id="activeModelHelp"></div>
+      </div>
+      <div class="col-12">
+        <button type="button" class="btn btn-primary tap-target" id="activeSave">
+          <i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-i18n="prov.save_active"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-soft settings-card mb-4" id="orOptions">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+      <h2 class="h5 card-title mb-0"><i class="bi bi-stars me-2" aria-hidden="true"></i><span data-i18n="prov.or_options_title"></span></h2>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small text-body-secondary" id="orFetched" aria-live="polite"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm tap-target" id="orRefresh">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> <span data-i18n="prov.refresh_models"></span>
+        </button>
+      </div>
+    </div>
+    <p class="small text-body-secondary" data-i18n="prov.cache_note"></p>
+    <div class="form-check form-switch mb-1 tap-target-check">
+      <input class="form-check-input" type="checkbox" role="switch" id="freeOnly">
+      <label class="form-check-label" for="freeOnly" data-i18n="prov.free_only"></label>
+    </div>
+    <div class="form-text mb-4" data-i18n="prov.free_only_help"></div>
+
+    <h3 class="h6" data-i18n="prov.fallback_title"></h3>
+    <p class="small text-body-secondary" data-i18n="prov.fallback_help"></p>
+    <ol class="list-group list-group-numbered mb-3" id="fallbackList" aria-live="polite"></ol>
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-8">
+        <label class="form-label" data-i18n="prov.fallback_add_label"></label>
+        <div id="fallbackPickerWrap"></div>
+      </div>
+      <div class="col-12 col-md-4">
+        <button type="button" class="btn btn-outline-primary tap-target w-100" id="fallbackAdd">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i> <span data-i18n="prov.fallback_add"></span>
+        </button>
+      </div>
+    </div>
+    <div class="mt-3">
+      <button type="button" class="btn btn-primary tap-target" id="orSave">
+        <i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-i18n="prov.save_active"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 mb-3" data-i18n="prov.cards_title"></h2>
+<div id="providerCards" class="row g-4"><div class="col-12" id="providerSkeleton"></div></div>

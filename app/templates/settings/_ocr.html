@@ -1,0 +1,56 @@
+<div class="row g-4">
+  <div class="col-12 col-xl-6">
+    <form id="ocrForm" class="card card-soft settings-card h-100" novalidate autocomplete="off">
+      <div class="card-body">
+        <h2 class="h5 card-title mb-3" data-i18n="ocr.title"></h2>
+        <fieldset class="mb-3">
+          <legend class="form-label fs-6" data-i18n="ocr.languages"></legend>
+          <div class="d-flex flex-wrap gap-3" id="ocrLangBoxes">
+            <div class="form-check form-check-inline tap-target-check">
+              <input class="form-check-input" type="checkbox" id="ocrEng" value="eng">
+              <label class="form-check-label" for="ocrEng" data-i18n="ocr.lang_eng"></label>
+            </div>
+            <div class="form-check form-check-inline tap-target-check">
+              <input class="form-check-input" type="checkbox" id="ocrAra" value="ara">
+              <label class="form-check-label" for="ocrAra" data-i18n="ocr.lang_ara"></label>
+            </div>
+            <div class="form-check form-check-inline tap-target-check">
+              <input class="form-check-input" type="checkbox" id="ocrCkb" value="ckb">
+              <label class="form-check-label" for="ocrCkb" data-i18n="ocr.lang_ckb"></label>
+            </div>
+          </div>
+          <div class="form-text" data-i18n="ocr.languages_help"></div>
+          <div class="form-text">
+            <span data-i18n="ocr.current_value"></span> <code dir="ltr" id="ocrLangsValue"></code>
+          </div>
+        </fieldset>
+        <div class="mb-3">
+          <label for="ocrConf" class="form-label" data-i18n="ocr.threshold"></label>
+          <div class="d-flex align-items-center gap-3">
+            <input id="ocrConfRange" type="range" class="form-range flex-grow-1" min="0" max="100" step="1"
+                   data-i18n-aria-label="ocr.threshold">
+            <input id="ocrConf" type="number" class="form-control settings-num" min="0" max="100" step="1" inputmode="numeric">
+          </div>
+          <div class="form-text" data-i18n="ocr.threshold_help"></div>
+        </div>
+        <button type="submit" class="btn btn-primary tap-target" id="ocrSave">
+          <i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-i18n="settings.save"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card card-soft settings-card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 card-title mb-0" data-i18n="ocr.status_title"></h2>
+          <button type="button" class="btn btn-outline-secondary btn-sm tap-target" id="ocrRefresh"
+                  data-i18n-aria-label="settings.refresh" data-i18n-title="settings.refresh">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="ocrStatus" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>

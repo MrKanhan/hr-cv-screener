@@ -1,0 +1,45 @@
+<form id="generalForm" class="card card-soft settings-card" novalidate autocomplete="off">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-3" data-i18n="settings.general_title"></h2>
+    <div id="generalSkeleton"></div>
+    <div id="generalFields" class="row g-3 d-none">
+      <div class="col-12 col-md-6">
+        <label for="setLanguage" class="form-label" data-i18n="settings.language"></label>
+        <select id="setLanguage" class="form-select"></select>
+        <div class="form-text" data-i18n="settings.language_help"></div>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="setTheme" class="form-label" data-i18n="settings.theme"></label>
+        <select id="setTheme" class="form-select">
+          <option value="light" data-i18n="settings.theme_light"></option>
+          <option value="dark" data-i18n="settings.theme_dark"></option>
+          <option value="auto" data-i18n="settings.theme_auto"></option>
+        </select>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="setMaxFile" class="form-label" data-i18n="settings.max_file_mb"></label>
+        <input id="setMaxFile" type="number" class="form-control" min="1" max="100" step="1" inputmode="numeric">
+        <div class="form-text" data-i18n="settings.max_file_help"></div>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="setWorkers" class="form-label" data-i18n="settings.max_workers"></label>
+        <input id="setWorkers" type="number" class="form-control" min="1" max="8" step="1" inputmode="numeric">
+        <div class="form-text" data-i18n="settings.max_workers_help"></div>
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="setTemp" class="form-label" data-i18n="settings.temperature"></label>
+        <div class="d-flex align-items-center gap-3">
+          <input id="setTempRange" type="range" class="form-range flex-grow-1" min="0" max="2" step="0.05"
+                 data-i18n-aria-label="settings.temperature">
+          <input id="setTemp" type="number" class="form-control settings-num" min="0" max="2" step="0.05" inputmode="decimal">
+        </div>
+        <div class="form-text" data-i18n="settings.temperature_help"></div>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary tap-target" id="generalSave">
+          <i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-i18n="settings.save"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

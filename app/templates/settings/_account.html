@@ -1,0 +1,19 @@
+<form id="pwdSelfForm" class="card card-soft settings-card settings-narrow" novalidate autocomplete="off">
+  <div class="card-body">
+    <h2 class="h5 card-title" data-i18n="users.change_my_password"></h2>
+    <p class="text-body-secondary small" data-i18n="users.change_my_password_help"></p>
+    <div class="mb-3">
+      <label for="pwdNew" class="form-label" data-i18n="users.new_password"></label>
+      <input id="pwdNew" type="password" class="form-control" minlength="8" autocomplete="new-password" required>
+      <div class="form-text" data-i18n="users.password_rules"></div>
+    </div>
+    <div class="mb-3">
+      <label for="pwdConfirm" class="form-label" data-i18n="users.confirm_password"></label>
+      <input id="pwdConfirm" type="password" class="form-control" minlength="8" autocomplete="new-password" required>
+      <div class="invalid-feedback" data-i18n="users.password_mismatch"></div>
+    </div>
+    <button type="submit" class="btn btn-primary tap-target" id="pwdSelfSave">
+      <i class="bi bi-key" aria-hidden="true"></i> <span data-i18n="users.change_password"></span>
+    </button>
+  </div>
+</form>
