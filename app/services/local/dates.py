@@ -230,6 +230,7 @@ for _key, _words in _HEADING_WORDS.items():
 _HEAD_LEAD_RE = re.compile(r"^[\s\-*•·▪●◦‣►▶✓✔➢➤#=_~>|.)(\[\]\d]*")
 _HEAD_TAIL_RE = re.compile(r"[\s:\-*=_~|#.]*$")
 _PAREN_RE = re.compile(r"\([^)]*\)")
+_CONJ_RE = re.compile(r"\s+(?:and|&|\+)\s+|\s+و\s*")   # "skills and languages", "المهارات واللغات", "x و y"
 _WS_RE = re.compile(r"\s+")
 
 
@@ -255,6 +256,11 @@ def _lookup_heading(s: str) -> str | None:
             key = _HEADINGS.get(_clean_heading(part))
             if key:
                 return key
+    parts = [p for p in _CONJ_RE.split(c) if p.strip()]
+    if len(parts) >= 2:                            # combined "المهارات واللغات" / "Skills & Languages"
+        keys = [_HEADINGS.get(_clean_heading(p)) for p in parts]
+        if all(keys):                              # every part must be a heading ("Languages and frameworks" is not)
+            return keys[0]
     return None
 
 

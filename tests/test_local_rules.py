@@ -602,3 +602,25 @@ def test_reversed_years_on_rtl_ocr_line_are_not_flagged():
     assert ocr.education_ranges and ocr.education_ranges[0].start.year == 2015
     text_layer = run_checks(cv, None, _d(2026, 12, 1))          # logical order: genuinely reversed
     assert [f for f in text_layer.findings if f.code == "degree_dates_impossible"]
+
+
+@pytest.mark.parametrize("heading,expected", [
+    ("المهارات واللغات", "skills"),
+    ("Skills & Languages", "skills"),
+    ("کارامەییەکان و زمانەکان", "skills"),
+    ("Languages and frameworks", None),   # not every part is a heading -> stays content
+    ("Python و Django", None),
+])
+def test_combined_headings(heading, expected):
+    from app.services.local.dates import _detect_heading, fold
+    got = _detect_heading(fold(heading))
+    assert (got[0] if got else None) == expected
+
+
+def test_combined_skills_heading_is_not_missing_section():
+    text = ("سارا أحمد\nsara@example.org\nالخبرة العملية\nمطوّرة - شركة مثال\n2019 - 2022\nالتعليم\n"
+            "بكالوريوس علوم الحاسوب\n2014 - 2018\nالمهارات واللغات\nPython، Django، SQL\n"
+            "العربية (لغة أم)، الإنجليزية (جيد جداً)\n")
+    rep = run_checks(text, today=date(2026, 12, 1))
+    assert rep.sections["skills"] is True
+    assert not [f for f in rep.findings if f.code == "missing_section" and f.params.get("section") == "skills"]
