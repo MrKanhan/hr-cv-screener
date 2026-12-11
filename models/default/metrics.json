@@ -1,0 +1,450 @@
+{
+  "score_mae": 4.46,
+  "recommendation_accuracy": 0.8125,
+  "red_flag_precision": 1.0,
+  "red_flag_recall": 0.9612,
+  "n_train": 4160,
+  "n_test": 1040,
+  "by_language": {
+    "en": {
+      "n": 468,
+      "mae": 4.344,
+      "mean_error": -0.536,
+      "mean_pred": 58.44,
+      "mean_true": 58.98,
+      "accuracy": 0.8098,
+      "mean_sim_cv_jd": 0.5532,
+      "mean_sim_cv_jd_same_language": 0.5623,
+      "mean_sim_cv_jd_cross_language": 0.5167,
+      "by_quality": {
+        "excellent": {
+          "n": 70,
+          "mae": 4.617,
+          "mean_error": -2.703,
+          "mean_pred": 88.55,
+          "mean_true": 91.25,
+          "accuracy": 0.8714
+        },
+        "good": {
+          "n": 117,
+          "mae": 4.356,
+          "mean_error": -0.863,
+          "mean_pred": 74.93,
+          "mean_true": 75.8,
+          "accuracy": 0.735
+        },
+        "average": {
+          "n": 117,
+          "mae": 4.072,
+          "mean_error": -0.339,
+          "mean_pred": 58.21,
+          "mean_true": 58.55,
+          "accuracy": 0.7521
+        },
+        "weak": {
+          "n": 94,
+          "mae": 4.731,
+          "mean_error": 0.127,
+          "mean_pred": 39.56,
+          "mean_true": 39.43,
+          "accuracy": 0.8085
+        },
+        "unrelated": {
+          "n": 70,
+          "mae": 3.986,
+          "mean_error": 0.957,
+          "mean_pred": 26.5,
+          "mean_true": 25.55,
+          "accuracy": 0.9714
+        }
+      },
+      "same_language_test": {
+        "n": 378,
+        "mae": 3.652,
+        "mean_error": 0.252
+      },
+      "cross_language_test": {
+        "n": 90,
+        "mae": 7.254,
+        "mean_error": -3.846
+      }
+    },
+    "ar": {
+      "n": 312,
+      "mae": 4.014,
+      "mean_error": 0.444,
+      "mean_pred": 58.88,
+      "mean_true": 58.44,
+      "accuracy": 0.8269,
+      "mean_sim_cv_jd": 0.5748,
+      "mean_sim_cv_jd_same_language": 0.587,
+      "mean_sim_cv_jd_cross_language": 0.5263,
+      "by_quality": {
+        "excellent": {
+          "n": 47,
+          "mae": 2.763,
+          "mean_error": 0.312,
+          "mean_pred": 90.57,
+          "mean_true": 90.26,
+          "accuracy": 0.9574
+        },
+        "good": {
+          "n": 78,
+          "mae": 3.482,
+          "mean_error": 0.156,
+          "mean_pred": 76.23,
+          "mean_true": 76.07,
+          "accuracy": 0.7308
+        },
+        "average": {
+          "n": 78,
+          "mae": 4.156,
+          "mean_error": -0.971,
+          "mean_pred": 57.13,
+          "mean_true": 58.1,
+          "accuracy": 0.7179
+        },
+        "weak": {
+          "n": 62,
+          "mae": 3.95,
+          "mean_error": 0.685,
+          "mean_pred": 38.17,
+          "mean_true": 37.48,
+          "accuracy": 0.9194
+        },
+        "unrelated": {
+          "n": 47,
+          "mae": 5.997,
+          "mean_error": 3.082,
+          "mean_pred": 28.62,
+          "mean_true": 25.54,
+          "accuracy": 0.9149
+        }
+      },
+      "same_language_test": {
+        "n": 248,
+        "mae": 3.711,
+        "mean_error": 1.155
+      },
+      "cross_language_test": {
+        "n": 64,
+        "mae": 5.189,
+        "mean_error": -2.312
+      }
+    },
+    "ckb": {
+      "n": 260,
+      "mae": 5.204,
+      "mean_error": 0.68,
+      "mean_pred": 58.16,
+      "mean_true": 57.48,
+      "accuracy": 0.8,
+      "mean_sim_cv_jd": 0.5678,
+      "mean_sim_cv_jd_same_language": 0.5852,
+      "mean_sim_cv_jd_cross_language": 0.4982,
+      "by_quality": {
+        "excellent": {
+          "n": 39,
+          "mae": 5.545,
+          "mean_error": -1.519,
+          "mean_pred": 89.17,
+          "mean_true": 90.69,
+          "accuracy": 0.8462
+        },
+        "good": {
+          "n": 65,
+          "mae": 4.063,
+          "mean_error": 0.35,
+          "mean_pred": 75.14,
+          "mean_true": 74.79,
+          "accuracy": 0.7385
+        },
+        "average": {
+          "n": 65,
+          "mae": 6.218,
+          "mean_error": -0.02,
+          "mean_pred": 55.43,
+          "mean_true": 55.45,
+          "accuracy": 0.6769
+        },
+        "weak": {
+          "n": 52,
+          "mae": 4.031,
+          "mean_error": 1.666,
+          "mean_pred": 36.88,
+          "mean_true": 35.21,
+          "accuracy": 0.9231
+        },
+        "unrelated": {
+          "n": 39,
+          "mae": 6.642,
+          "mean_error": 3.282,
+          "mean_pred": 31.78,
+          "mean_true": 28.5,
+          "accuracy": 0.8974
+        }
+      },
+      "same_language_test": {
+        "n": 205,
+        "mae": 4.836,
+        "mean_error": 1.754
+      },
+      "cross_language_test": {
+        "n": 55,
+        "mae": 6.578,
+        "mean_error": -3.323
+      }
+    }
+  },
+  "by_quality": {
+    "excellent": {
+      "n": 156,
+      "mae": 4.29,
+      "mean_error": -1.499,
+      "mean_pred": 89.31,
+      "mean_true": 90.81,
+      "accuracy": 0.891
+    },
+    "good": {
+      "n": 260,
+      "mae": 4.021,
+      "mean_error": -0.254,
+      "mean_pred": 75.37,
+      "mean_true": 75.63,
+      "accuracy": 0.7346
+    },
+    "average": {
+      "n": 260,
+      "mae": 4.634,
+      "mean_error": -0.449,
+      "mean_pred": 57.19,
+      "mean_true": 57.64,
+      "accuracy": 0.7231
+    },
+    "weak": {
+      "n": 208,
+      "mae": 4.323,
+      "mean_error": 0.678,
+      "mean_pred": 38.47,
+      "mean_true": 37.8,
+      "accuracy": 0.8702
+    },
+    "unrelated": {
+      "n": 156,
+      "mae": 5.256,
+      "mean_error": 2.179,
+      "mean_pred": 28.46,
+      "mean_true": 26.28,
+      "accuracy": 0.9359
+    }
+  },
+  "per_code": {
+    "spelling": {
+      "kind": "mistake",
+      "category": "spelling",
+      "precision": 1.0,
+      "recall": 0.802,
+      "tp": 81,
+      "fp": 0,
+      "fn": 20,
+      "support": 101
+    },
+    "grammar": {
+      "kind": "mistake",
+      "category": "grammar",
+      "precision": 1.0,
+      "recall": 0.5818,
+      "tp": 32,
+      "fp": 0,
+      "fn": 23,
+      "support": 55
+    },
+    "formatting": {
+      "kind": "mistake",
+      "category": "formatting",
+      "precision": 1.0,
+      "recall": 0.75,
+      "tp": 12,
+      "fp": 0,
+      "fn": 4,
+      "support": 16
+    },
+    "missing_section": {
+      "kind": "mistake",
+      "category": "missing_info",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "support": 45
+    },
+    "missing_contact": {
+      "kind": "mistake",
+      "category": "contact_info",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "support": 13
+    },
+    "email_invalid": {
+      "kind": "mistake",
+      "category": "contact_info",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "support": 32
+    },
+    "phone_invalid": {
+      "kind": "mistake",
+      "category": "contact_info",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "support": 38
+    },
+    "date_overlap": {
+      "kind": "red_flag",
+      "category": "date_overlap",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "support": 28
+    },
+    "timeline_gap": {
+      "kind": "red_flag",
+      "category": "timeline_gap",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "support": 27
+    },
+    "experience_mismatch": {
+      "kind": "red_flag",
+      "category": "unrealistic_claim",
+      "precision": 1.0,
+      "recall": 0.9744,
+      "tp": 38,
+      "fp": 0,
+      "fn": 1,
+      "support": 39
+    },
+    "seniority_mismatch": {
+      "kind": "red_flag",
+      "category": "inflated_title",
+      "precision": 1.0,
+      "recall": 0.8125,
+      "tp": 13,
+      "fp": 0,
+      "fn": 3,
+      "support": 16
+    },
+    "inflated_title": {
+      "kind": "red_flag",
+      "category": "inflated_title",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "support": 25
+    },
+    "skill_without_evidence": {
+      "kind": "red_flag",
+      "category": "skill_without_evidence",
+      "precision": 1.0,
+      "recall": 0.9167,
+      "tp": 66,
+      "fp": 0,
+      "fn": 6,
+      "support": 72
+    },
+    "degree_dates_impossible": {
+      "kind": "red_flag",
+      "category": "education_doubt",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "support": 29
+    },
+    "contact_inconsistent": {
+      "kind": "red_flag",
+      "category": "inconsistent_info",
+      "precision": 1.0,
+      "recall": 0.9474,
+      "tp": 36,
+      "fp": 0,
+      "fn": 2,
+      "support": 38
+    },
+    "unrealistic_claim": {
+      "kind": "red_flag",
+      "category": "unrealistic_claim",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "support": 35
+    }
+  },
+  "feature_importance": {
+    "base_minus_penalty": 0.6319,
+    "base_est": 0.1398,
+    "req_credit_est": 0.0193,
+    "sim_title_max": 0.0185,
+    "word_count": 0.0153,
+    "years_ratio": 0.0153,
+    "req_lex_evidence_ratio": 0.0141,
+    "req_sem_items_mean": 0.0131,
+    "years_minus_required": 0.009,
+    "sim_doc": 0.0089,
+    "sim_cv_jd_top3": 0.0088,
+    "years_relevant_est": 0.0077,
+    "sub_skills": 0.0067,
+    "sim_edu_job": 0.0056,
+    "req_sem_evidence_mean": 0.0055,
+    "sim_title_roles_wavg": 0.0055,
+    "edu_gap": 0.0054,
+    "penalty_est": 0.0054,
+    "sim_cv_jd_mean": 0.0048,
+    "nice_sem_max_mean": 0.0042,
+    "years_relevant_soft": 0.0039,
+    "word_count_log": 0.0033,
+    "sub_experience": 0.0032,
+    "sim_cv_jd_max": 0.0031,
+    "job_required_years": 0.0031,
+    "lang_credit_est": 0.003,
+    "req_sem_evidence_hi_ratio": 0.0028,
+    "req_sem_items_hi_ratio": 0.0028,
+    "years_computed": 0.0022,
+    "job_edu_req_rank": 0.002,
+    "years_relevant_ratio": 0.002,
+    "req_matched_count": 0.0019,
+    "nice_lex_any_ratio": 0.0018,
+    "bullets_per_role": 0.0017,
+    "sub_education": 0.0013,
+    "n_content_lines": 0.0012,
+    "nice_credit_est": 0.0012,
+    "job_n_req_skills": 0.0011,
+    "req_missing_count": 0.001,
+    "n_bullets": 0.001
+  },
+  "trained_at": "2026-12-11T21:35:49",
+  "dataset": {
+    "n_cvs": 5200,
+    "seed": 42
+  }
+}
