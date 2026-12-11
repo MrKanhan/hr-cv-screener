@@ -19,9 +19,13 @@ RUN apt-get update \
         tesseract-ocr tesseract-ocr-eng tesseract-ocr-ara tesseract-ocr-script-arab libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/* \
     # one tessdata folder with eng, ara and the generic Arabic-script model (used for Kurdish Sorani)
+    # (the script model's folder differs between Debian releases, so look for it)
     && td="$(dirname "$(find /usr/share/tesseract-ocr -name eng.traineddata | head -n 1)")" \
-    && cp "$td/script/Arabic.traineddata" "$td/Arabic.traineddata" \
-    && ln -s "$td" /opt/tessdata
+    && ar="$(find /usr/share/tesseract-ocr /usr/share/tessdata -name Arabic.traineddata 2>/dev/null | head -n 1)" \
+    && { test -n "$ar" || { echo "Arabic.traineddata not found" >&2; exit 1; }; } \
+    && if [ "$ar" != "$td/Arabic.traineddata" ]; then cp "$ar" "$td/Arabic.traineddata"; fi \
+    && ln -s "$td" /opt/tessdata \
+    && ls "$td"
 
 WORKDIR /app
 
