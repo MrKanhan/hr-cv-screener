@@ -1,0 +1,15 @@
+# Very common Arabic misspellings: "<wrong> <correct>". Kept deliberately tiny (no hamza / ta-marbuta variants,
+# which OCR often confuses) so that Arabic CVs do not get noisy false positives.
+لاكن لكن
+لاكنه لكنه
+لاكني لكني
+هاذا هذا
+هاذه هذه
+ذالك ذلك
+هاكذا هكذا
+اللذي الذي
+اللتي التي
+مسؤل مسؤول
+مسؤلية مسؤولية
+مسؤليات مسؤوليات
+المسؤليات المسؤوليات
