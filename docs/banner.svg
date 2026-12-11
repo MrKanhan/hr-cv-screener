@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">HR CV Screener</title>
+  <desc id="d">HR CV Screener - AI-assisted CV screening in English, Arabic and Kurdish</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1f2a"/>
+      <stop offset="0.55" stop-color="#14224a"/>
+      <stop offset="1" stop-color="#241a5e"/>
+    </linearGradient>
+    <linearGradient id="hrcv-g" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f9d8f"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f9d8f" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4338ca" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- own background so the banner reads on light and dark GitHub themes -->
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="170" fill="url(#glow)"/>
+  <circle cx="120" cy="300" r="120" fill="url(#glow)" opacity=".6"/>
+
+  <!-- logo mark (same shapes as app/static/img/logo.svg, scaled 2.5x) -->
+  <g transform="translate(64 55) scale(2.5)" fill="none">
+    <rect width="64" height="64" rx="16" fill="url(#hrcv-g)"/>
+    <path d="M19 10h16.5L47 21.5V46a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffffff"/>
+    <path d="M35.5 10v8a3.5 3.5 0 0 0 3.5 3.5h8L35.5 10z" fill="#bfe9e4"/>
+    <rect x="21" y="26" width="15" height="3" rx="1.5" fill="#0f766e" opacity=".35"/>
+    <rect x="21" y="32" width="11" height="3" rx="1.5" fill="#0f766e" opacity=".35"/>
+    <rect x="21" y="38" width="8" height="3" rx="1.5" fill="#0f766e" opacity=".35"/>
+    <circle cx="42" cy="42" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="3.5"/>
+    <path d="M37.5 42.2l3.2 3.2 5.6-6" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M49.5 49.5l6.5 6.5" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- title and tagline -->
+  <text x="262" y="132" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="-1">HR CV Screener</text>
+  <text x="264" y="178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" fill="#c7d2fe">Screen and rank CVs against a job description, locally and fairly.</text>
+
+  <!-- chips -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="500" fill="#e0e7ff" text-anchor="middle">
+    <rect x="264" y="212" width="236" height="40" rx="20" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+    <text x="382" y="238">Free OpenRouter models</text>
+    <rect x="516" y="212" width="196" height="40" rx="20" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+    <text x="614" y="238">Offline local model</text>
+    <rect x="728" y="212" width="130" height="40" rx="20" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+    <text x="793" y="238">OCR + RTL</text>
+    <rect x="874" y="212" width="262" height="40" rx="20" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+    <text x="1005" y="238">English · العربية&#8206; · کوردی&#8206;</text>
+  </g>
+</svg>
