@@ -130,7 +130,7 @@
   "local.fb_flag_wrong": "Wrong red flags",
   "local.fb_mistake_missed": "Missed mistakes",
   "local.retrain_title": "Retrain",
-  "local.retrain_help": "Trains a new version from the synthetic data plus the feedback examples. The active version is not changed until you activate the new one.",
+  "local.retrain_help": "Trains a new version from the synthetic data plus your HR feedback (weighted higher) and activates it when training finishes. You can roll back to an earlier version at any time.",
   "local.retrain_now": "Retrain now",
   "local.progress": "Progress",
   "local.task_started": "Starting...",
