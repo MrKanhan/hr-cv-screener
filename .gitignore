@@ -1,0 +1,33 @@
+﻿# secrets and local state
+.env
+*.env.local
+data/
+uploads/
+# environments
+venv/
+.venv/
+env/
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+# logs and OS junk
+*.log
+logs/
+.DS_Store
+Thumbs.db
+# real CV files (samples/ contains only fake CVs)
+cvs_real/
+real_cvs/
+*.real.pdf
+# user-trained model versions and caches (the shipped default model is models/default/)
+models/versions/
+models/cache/
+.cache/
+# playwright / scratch
+.playwright/
+tmp/
+scratch/
