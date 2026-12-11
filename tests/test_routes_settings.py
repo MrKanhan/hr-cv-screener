@@ -150,6 +150,14 @@ def test_hr_may_only_change_language(hr_client):
     assert Activity.query.filter_by(action="settings_changed").count() == 0
 
 
+def test_display_preferences_do_not_flood_activity(admin_client):
+    assert admin_client.put("/api/settings", json={"theme": "dark"}).status_code == 200
+    assert admin_client.put("/api/settings", json={"theme": "light", "language": "ar"}).status_code == 200
+    assert Activity.query.filter_by(action="settings_changed").count() == 0
+    assert admin_client.put("/api/settings", json={"theme": "dark", "max_file_mb": 20}).status_code == 200
+    assert Activity.query.filter_by(action="settings_changed").count() == 1
+
+
 # ----------------------------------------------------------------------------------------- providers
 def test_providers_admin_only(hr_client):
     assert hr_client.get("/api/providers").status_code == 403

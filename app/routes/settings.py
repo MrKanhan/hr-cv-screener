@@ -258,7 +258,7 @@ def put_settings():
                 return api_error("OpenRouter helper not available", 503)
 
     settings_store.set_many(clean)
-    if set(clean) != {"language"}:
+    if set(clean) - {"language", "theme"}:     # display preferences are not activity-feed events
         log_activity("settings_changed", "settings", None, user_id=current_user.id, name=current_user.username)
         db.session.commit()
     return _settings_payload()
