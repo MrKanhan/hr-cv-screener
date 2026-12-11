@@ -16,3 +16,7 @@
 *.joblib binary
 *.pkl binary
 *.traineddata binary
+*.npz binary
+# trained model files are data: store and check out byte-for-byte
+models/** -text
+Dockerfile text eol=lf
