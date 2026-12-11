@@ -422,7 +422,7 @@
   function nameHtml(r) {
     var sub = r.current_title || r.original_name || '';
     return '<a class="lb-name fw-semibold" dir="auto" href="/candidates/' + r.id + '">' + esc(displayName(r)) + '</a>' +
-      (sub ? '<div class="small text-muted lb-sub" dir="auto">' + esc(sub) + '</div>' : '');
+      (sub ? '<div class="small text-muted lb-sub" dir="auto" title="' + esc(sub) + '">' + esc(sub) + '</div>' : '');
   }
 
   function scoreHtml(r) {
@@ -456,8 +456,8 @@
   }
 
   function openHtml(r) {
-    return '<a class="btn btn-sm btn-outline-primary tap-target lb-open" href="/candidates/' + r.id + '" aria-label="' + te('lb.open_named', { name: displayName(r) }) + '">' +
-      '<span class="d-none d-xl-inline">' + te('lb.open') + '</span><i class="bi bi-chevron-right flip-rtl icon-dir" aria-hidden="true"></i></a>';
+    return '<a class="btn btn-sm btn-outline-primary tap-target lb-open" href="/candidates/' + r.id + '" title="' + te('lb.open') + '" aria-label="' + te('lb.open_named', { name: displayName(r) }) + '">' +
+      '<span class="visually-hidden">' + te('lb.open') + '</span><i class="bi bi-chevron-right flip-rtl icon-dir" aria-hidden="true"></i></a>';
   }
 
   function initTable() {
@@ -466,21 +466,23 @@
       dt = $('#lbTable').DataTable({
         data: [],
         columns: [
-          { data: null, orderable: false, className: 'lb-col-sel', render: function (d, type, r) { return type === 'display' ? checkHtml(r) : ''; } },
-          { data: null, className: 'text-nowrap', render: function (d, type, r) { return type === 'display' ? rankHtml(r.rank) : scoreNum(r.rank); } },
-          { data: null, render: function (d, type, r) { return type === 'display' ? nameHtml(r) : displayName(r).toLowerCase(); } },
-          { data: null, className: 'lb-col-score', render: function (d, type, r) { return type === 'display' ? scoreHtml(r) : scoreNum(r.score); } },
-          { data: null, render: function (d, type, r) { return type === 'display' ? App.recBadge(r.recommendation) : (REC_ORDER[r.recommendation] || 0); } },
-          { data: null, render: function (d, type, r) { return type === 'display' ? flagsHtml(r) : (SEV_RANK[r.max_severity] || 0) * 1000 + (r.red_flag_count || 0); } },
-          { data: null, render: function (d, type, r) { return type === 'display' ? missingHtml(r) : (r.missing_required_count || 0); } },
-          { data: null, render: function (d, type, r) { return type === 'display' ? App.hrBadge(r.hr_status) : String(r.hr_status || ''); } },
-          { data: null, orderable: false, className: 'text-end lb-col-act', render: function (d, type, r) { return type === 'display' ? openHtml(r) : ''; } }
+          { data: null, orderable: false, responsivePriority: 4, className: 'lb-col-sel', render: function (d, type, r) { return type === 'display' ? checkHtml(r) : ''; } },
+          { data: null, responsivePriority: 6, className: 'text-nowrap', render: function (d, type, r) { return type === 'display' ? rankHtml(r.rank) : scoreNum(r.rank); } },
+          { data: null, responsivePriority: 1, render: function (d, type, r) { return type === 'display' ? nameHtml(r) : displayName(r).toLowerCase(); } },
+          { data: null, responsivePriority: 2, className: 'lb-col-score', render: function (d, type, r) { return type === 'display' ? scoreHtml(r) : scoreNum(r.score); } },
+          { data: null, responsivePriority: 5, render: function (d, type, r) { return type === 'display' ? App.recBadge(r.recommendation) : (REC_ORDER[r.recommendation] || 0); } },
+          { data: null, responsivePriority: 8, render: function (d, type, r) { return type === 'display' ? flagsHtml(r) : (SEV_RANK[r.max_severity] || 0) * 1000 + (r.red_flag_count || 0); } },
+          { data: null, responsivePriority: 9, render: function (d, type, r) { return type === 'display' ? missingHtml(r) : (r.missing_required_count || 0); } },
+          { data: null, responsivePriority: 7, render: function (d, type, r) { return type === 'display' ? App.hrBadge(r.hr_status) : String(r.hr_status || ''); } },
+          { data: null, orderable: false, responsivePriority: 3, className: 'text-end lb-col-act', render: function (d, type, r) { return type === 'display' ? openHtml(r) : ''; } }
         ],
         order: [[1, 'asc']],
         searching: false,
         lengthChange: false,
         pageLength: 25,
         autoWidth: false,
+        // hide low-priority columns instead of overflowing; the candidate page shows everything
+        responsive: { details: false },
         language: App.dtLanguage(),
         drawCallback: function () { syncSelection(); }
       });

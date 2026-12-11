@@ -60,15 +60,15 @@
 .lb-sel-label { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; cursor: pointer; }
 .lb-sel { width: 1.3rem; height: 1.3rem; cursor: pointer; margin: 0; }
 .lb-col-sel { width: 3rem; }
-.lb-col-score { min-width: 11rem; }
+.lb-col-score { min-width: 9rem; }
 .lb-col-act { white-space: nowrap; }
 .lb-rank { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .lb-rank-medal .medal { inline-size: 2rem; block-size: 2rem; font-size: 1rem; }
 .lb-name { text-decoration: none; }
 .lb-name:hover { text-decoration: underline; }
-.lb-sub { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-sub { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-score { display: flex; align-items: center; gap: .5rem; }
-.lb-score-bar { flex: 1 1 auto; height: .6rem; min-width: 4rem; }
+.lb-score-bar { flex: 1 1 auto; height: .6rem; min-width: 3.5rem; }
 .lb-score-num { font-weight: 700; min-width: 2.8rem; text-align: end; font-variant-numeric: tabular-nums; }
 .lb-hr-mark { color: var(--hr-primary, #2563eb); }
 .lb-flag { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .55rem; border-radius: 999px; font-weight: 600; font-size: .85rem; }
@@ -83,7 +83,7 @@
 .lb-missing.has-missing { color: var(--score-red, #dc3545); }
 .lb-cards { display: grid; gap: .75rem; }
 .lb-card { border: 1px solid var(--hr-border, #dee2e6); border-radius: var(--hr-radius, .75rem); padding: .75rem; background: var(--hr-surface, transparent); }
-#lbTable thead th { white-space: nowrap; }
+#lbTable thead th { white-space: normal; line-height: 1.25; vertical-align: bottom; }
 #lbTable td { vertical-align: middle; }
 
 @media (max-width: 575.98px) {
@@ -93,3 +93,6 @@
 @media (prefers-reduced-motion: reduce) {
   .upload-zone { transition: none; }
 }
+/* DataTables rows use Bootstrap .row gutters, which overflow the scroll wrapper by 12px */
+#lbTableWrap .dt-container > .row { margin-inline: 0; }
+#lbTableWrap .dt-container > .row > [class*="col"] { padding-inline: 0; }
