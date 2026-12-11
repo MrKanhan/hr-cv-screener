@@ -8,7 +8,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ENV_PATH = BASE_DIR / ".env"
+# ENV_FILE lets containers keep the generated secrets on a persistent volume (e.g. /app/data/.env)
+ENV_PATH = Path(os.environ.get("ENV_FILE") or BASE_DIR / ".env")
 
 
 def _normalise_env_text(text: str) -> str:
@@ -50,6 +51,7 @@ def ensure_env_file() -> None:
     new_text = existing + "\n".join(additions) + ("\n" if additions else "")
     raw_original = ENV_PATH.read_bytes().decode("utf-8", "replace") if ENV_PATH.exists() else None
     if new_text != raw_original:
+        ENV_PATH.parent.mkdir(parents=True, exist_ok=True)
         ENV_PATH.write_text(new_text, encoding="utf-8")
     load_dotenv(ENV_PATH, override=False, encoding="utf-8")
 

@@ -83,3 +83,21 @@ def test_env_normaliser_strips_bom_and_keeps_non_empty_duplicate():
     # a later non-empty value replaces an earlier empty one
     out2 = _normalise_env_text("A=\nB=1\nA=x\n")
     assert out2.count("A=") == 1 and "A=x" in out2
+
+
+def test_env_file_location_can_be_overridden(tmp_path):
+    """Containers keep the generated secrets on a volume via ENV_FILE (run in a subprocess: config reads it at import)."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    target = tmp_path / "vol" / ".env"
+    env = {k: v for k, v in os.environ.items() if k not in ("SECRET_KEY", "FERNET_KEY", "OPENROUTER_API_KEY")}
+    env["ENV_FILE"] = str(target)
+    code = "from app.config import ensure_env_file, ENV_PATH; ensure_env_file(); print(ENV_PATH)"
+    out = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parent.parent, env=env,
+                         capture_output=True, text=True, check=True).stdout.strip()
+    assert Path(out) == target
+    text = target.read_text(encoding="utf-8")
+    assert "SECRET_KEY=" in text and "FERNET_KEY=" in text

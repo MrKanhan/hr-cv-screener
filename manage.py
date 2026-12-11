@@ -18,8 +18,10 @@ def main(argv):
         from app.services.extraction.ocr_setup import ensure_tessdata
         print(ensure_tessdata())
     elif cmd == "download-models":
-        from app.services.local.embeddings import download_model
+        from app.services.local.embeddings import cache_dir, download_model, model_files_present
         print(download_model())
+        if not model_files_present(cache_dir()):     # lets run.bat/run.sh warn and a Docker build fail
+            return 1
     elif cmd == "create-admin":
         from app import create_app
         from app.extensions import db
