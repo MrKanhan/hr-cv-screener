@@ -591,7 +591,7 @@ def test_average_time_per_cv_is_fast():
     assert avg_ms < 50, avg_ms
 
 
-# --- OCR visual order on right-to-left lines (orchestrator addition) ----------------------------------------
+# --- OCR visual order on right-to-left lines ----------------------------------------
 def test_reversed_years_on_rtl_ocr_line_are_not_flagged():
     from datetime import date as _d
     from app.services.local.checker import run_checks

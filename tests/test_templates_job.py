@@ -57,7 +57,7 @@ def _all_keys(lang: str) -> dict:
 
 @pytest.fixture()
 def base_ok(app):
-    """Skip when base.html is missing or does not render yet (owned by the shell agent)."""
+    """Skip when base.html is missing or does not render."""
     if not (APP_DIR / "templates" / "base.html").exists():
         pytest.skip("base.html not written yet")
     try:

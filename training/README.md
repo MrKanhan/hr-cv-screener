@@ -24,7 +24,7 @@ on `--seed`, `--n-cvs` and `--n-jobs`: re-running gives byte-identical files (th
 | `cvs_sample.jsonl` | The first 50 CV rows, for quick inspection |
 | `stats.json` | Counts per language, quality, recommendation and job type; label mean and std per language and per quality; injected-issue rates per code |
 
-## CV row schema (CONTRACTS.md C3, plus extra keys)
+## CV row schema (see docs/ARCHITECTURE.md, plus extra keys)
 
 ```json
 {"id": "cv_000001", "lang": "en|ar|ckb", "job_id": "job_007", "job_type": "nurse", "cv_job_type": "nurse",

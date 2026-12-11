@@ -1,5 +1,5 @@
 /*!
- * HR CV Screener - shared client runtime.  Defines window.App (see docs/CONTRACTS.md section D).
+ * HR CV Screener - shared client runtime.  Defines window.App (see docs/ARCHITECTURE.md, Frontend).
  * Page scripts must use this API and wrap their code in App.onReady(...).
  */
 (function (window, document, $) {

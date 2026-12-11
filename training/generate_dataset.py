@@ -2,7 +2,7 @@
 
 100 % synthetic, deterministic for a given --seed. Writes to --out (default training/data):
   jobs.jsonl (+ .gz)     job descriptions: Job.to_dict() keys + id, lang, job_type (+ seniority, skill ids)
-  cvs.jsonl  (+ .gz)     CVs with labels (schema: docs/CONTRACTS.md section C3)
+  cvs.jsonl  (+ .gz)     CVs with labels (schema: training/README.md)
   cvs_sample.jsonl       first 50 CV rows for quick inspection
   stats.json             counts, label mean/std per language, injected-issue rates
 

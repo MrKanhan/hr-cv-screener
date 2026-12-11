@@ -142,7 +142,7 @@ def _openrouter():
     try:
         from ..services.ai import openrouter
         return openrouter
-    except ImportError as e:  # pragma: no cover - depends on the other agent's module
+    except ImportError as e:  # pragma: no cover - optional module
         raise _Unavailable(str(e))
 
 

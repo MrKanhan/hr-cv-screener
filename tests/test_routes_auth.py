@@ -9,7 +9,7 @@ from app.routes import auth as auth_routes
 
 @pytest.fixture()
 def fake_login_template(monkeypatch):
-    """The login template is written by the UI agents; render a plain string instead."""
+    """Keep these tests independent of the login template; render a plain string instead."""
     monkeypatch.setattr(auth_routes, "render_template",
                         lambda name, **ctx: f"{name}|error={ctx['error']}|next={ctx['next']}|user={ctx['username']}")
 

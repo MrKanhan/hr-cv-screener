@@ -467,7 +467,7 @@ def test_ensure_tessdata_copies_or_downloads(tmp_path, monkeypatch):
     assert "already present" in ocr_setup.ensure_tessdata()
 
 
-# --- Sorani without a ckb Tesseract model -> vision fallback (orchestrator addition) ---------------------------
+# --- Sorani without a ckb Tesseract model -> vision fallback ---------------------------
 def test_looks_like_sorani_distinguishes_kurdish_from_arabic():
     from app.services.extraction import looks_like_sorani
     kurdish = "ئەزموونی کار لە هەولێر، بەڕێوەبەری پرۆژە و گەشەپێدەری نەرمەکاڵا لە کۆمپانیای نموونە " * 3
