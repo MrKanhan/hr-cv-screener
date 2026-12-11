@@ -11,11 +11,30 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_PATH = BASE_DIR / ".env"
 
 
+def _normalise_env_text(text: str) -> str:
+    """Drop a UTF-8 BOM (Windows Notepad / PowerShell 5 add one) and duplicate keys, keeping the non-empty value."""
+    text = text.lstrip("﻿")
+    lines = text.splitlines()
+    best: dict[str, int] = {}
+    for i, line in enumerate(lines):
+        if "=" not in line or line.lstrip().startswith("#"):
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip().lstrip("﻿")
+        lines[i] = f"{key}={value}"
+        if key not in best or (value.strip() and not lines[best[key]].split("=", 1)[1].strip()):
+            best[key] = i
+    keep = [ln for i, ln in enumerate(lines)
+            if "=" not in ln or ln.lstrip().startswith("#") or best.get(ln.split("=", 1)[0].strip()) == i]
+    return "\n".join(keep) + ("\n" if keep else "")
+
+
 def ensure_env_file() -> None:
     """Create/extend .env with generated secrets (never overwrites existing values), then load it."""
     from cryptography.fernet import Fernet
 
-    existing = ENV_PATH.read_text(encoding="utf-8") if ENV_PATH.exists() else ""
+    original = ENV_PATH.read_text(encoding="utf-8-sig") if ENV_PATH.exists() else ""
+    existing = _normalise_env_text(original) if original else ""
     present = {
         line.split("=", 1)[0].strip()
         for line in existing.splitlines()
@@ -28,10 +47,11 @@ def ensure_env_file() -> None:
         additions.append(f"FERNET_KEY={Fernet.generate_key().decode()}")
     if "OPENROUTER_API_KEY" not in present:
         additions.append("OPENROUTER_API_KEY=")
-    if additions:
-        sep = "" if (not existing or existing.endswith("\n")) else "\n"
-        ENV_PATH.write_text(existing + sep + "\n".join(additions) + "\n", encoding="utf-8")
-    load_dotenv(ENV_PATH, override=False)
+    new_text = existing + "\n".join(additions) + ("\n" if additions else "")
+    raw_original = ENV_PATH.read_bytes().decode("utf-8", "replace") if ENV_PATH.exists() else None
+    if new_text != raw_original:
+        ENV_PATH.write_text(new_text, encoding="utf-8")
+    load_dotenv(ENV_PATH, override=False, encoding="utf-8")
 
 
 def _dir(env_name: str, default: str) -> Path:

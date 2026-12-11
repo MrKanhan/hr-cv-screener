@@ -71,3 +71,15 @@ def test_weighted_overall_respects_weights():
     assert weighted_overall(sub, {"skills": 40, "experience": 25, "education": 15, "languages": 10,
                                   "cv_quality": 10}) == 40.0
     assert CVAnalysis().recommendation == "maybe"
+
+
+def test_env_normaliser_strips_bom_and_keeps_non_empty_duplicate():
+    from app.config import _normalise_env_text
+    text = "\ufeffOPENROUTER_API_KEY=abc123\r\nSECRET_KEY=s\r\n# comment\r\nFERNET_KEY=f\r\nOPENROUTER_API_KEY=\r\n"
+    out = _normalise_env_text(text)
+    assert "\ufeff" not in out
+    assert out.count("OPENROUTER_API_KEY=") == 1 and "OPENROUTER_API_KEY=abc123" in out
+    assert "# comment" in out and "SECRET_KEY=s" in out and "FERNET_KEY=f" in out
+    # a later non-empty value replaces an earlier empty one
+    out2 = _normalise_env_text("A=\nB=1\nA=x\n")
+    assert out2.count("A=") == 1 and "A=x" in out2
