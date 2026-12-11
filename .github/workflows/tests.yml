@@ -29,6 +29,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Prepare OCR language data (copies eng/ara/Arabic into data/tessdata)
+        run: python manage.py fetch-tessdata
+
       - name: Check translations have identical keys
         run: python tools/build_i18n.py --check
 
