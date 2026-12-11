@@ -40,5 +40,5 @@ fi
 "$VPY" manage.py download-models || echo "[WARN] Embedding model not downloaded - the Local model provider stays unavailable until it is."
 
 echo
-echo "Starting HR CV Screener on http://127.0.0.1:5000  (Ctrl+C to stop)"
+echo "Starting HR CV Screener (default address http://127.0.0.1:5000, set PORT/HOST in .env to change it)"
 exec "$VPY" run.py
