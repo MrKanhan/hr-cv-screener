@@ -24,28 +24,28 @@ English | [العربية](README.ar.md) | [کوردی](README.ckb.md)
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard" width="100%"><br><sub><b>Dashboard</b> - jobs, queue state, score distribution, most common missing skills.</sub></td>
-    <td width="50%"><img src="docs/screenshots/job-create.png" alt="Create a job" width="100%"><br><sub><b>New job</b> - required and nice-to-have skills, education, languages, scoring weights.</sub></td>
+    <td width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard" width="100%"><br><sub><b>Dashboard</b> - totals, score distribution, recommendations, missing skills, activity.</sub></td>
+    <td width="50%"><img src="docs/screenshots/job-create.png" alt="Job form" width="100%"><br><sub><b>Job form</b> - required and nice-to-have skills, education, languages, scoring weights.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/upload-progress.png" alt="Upload with live progress" width="100%"><br><sub><b>Upload</b> - drag and drop PDF, DOCX or scans; one progress bar per file.</sub></td>
-    <td width="50%"><img src="docs/screenshots/leaderboard.png" alt="Leaderboard" width="100%"><br><sub><b>Leaderboard</b> - ranked candidates with filters, flags and export.</sub></td>
+    <td width="50%"><img src="docs/screenshots/upload-progress.png" alt="Upload with live progress" width="100%"><br><sub><b>Upload</b> - drag and drop PDF, DOCX or scans; live queue and per-file progress.</sub></td>
+    <td width="50%"><img src="docs/screenshots/leaderboard.png" alt="Leaderboard" width="100%"><br><sub><b>Leaderboard</b> - ranked candidates with medals, filters, flags and HR status.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/candidate-detail.png" alt="Candidate detail" width="100%"><br><sub><b>Candidate</b> - sub-scores, matched skills, mistakes, red flags with evidence quotes.</sub></td>
+    <td width="50%"><img src="docs/screenshots/candidate-detail.png" alt="Candidate detail" width="100%"><br><sub><b>Candidate</b> - radar chart, skills, mistakes and red flags with evidence quotes and interview questions.</sub></td>
     <td width="50%"><img src="docs/screenshots/compare.png" alt="Compare candidates" width="100%"><br><sub><b>Compare</b> - two to four candidates side by side.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/settings-providers.png" alt="AI provider settings" width="100%"><br><sub><b>AI providers</b> - keys, free-only mode, fallback models, connection test.</sub></td>
-    <td width="50%"><img src="docs/screenshots/local-model.png" alt="Local model settings" width="100%"><br><sub><b>Local model</b> - retrain, versions, comparison with cloud AI, fairness check.</sub></td>
-  </tr>
-  <tr>
+    <td width="50%"><img src="docs/screenshots/settings-providers.png" alt="AI provider settings" width="100%"><br><sub><b>AI providers</b> - free-only mode, fallback models, encrypted keys, connection test.</sub></td>
     <td width="50%"><img src="docs/screenshots/dark-mode.png" alt="Dark mode" width="100%"><br><sub><b>Dark mode</b> - light, dark or follow the system.</sub></td>
-    <td width="50%"><img src="docs/screenshots/rtl-arabic.png" alt="Arabic right-to-left interface" width="100%"><br><sub><b>Arabic</b> - full right-to-left interface.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/rtl-kurdish.png" alt="Kurdish Sorani right-to-left interface" width="100%"><br><sub><b>Kurdish (Sorani)</b> - full right-to-left interface.</sub></td>
-    <td width="50%"><img src="docs/screenshots/mobile.png" alt="Mobile layout" width="100%"><br><sub><b>Mobile</b> - tables turn into cards on small screens.</sub></td>
+    <td width="50%"><img src="docs/screenshots/rtl-arabic.png" alt="Arabic right-to-left interface" width="100%"><br><sub><b>Arabic</b> - full right-to-left interface.</sub></td>
+    <td width="50%"><img src="docs/screenshots/rtl-kurdish.png" alt="Kurdish Sorani right-to-left interface" width="100%"><br><sub><b>Kurdish (Sorani)</b> - right-to-left interface; the analysis itself is written in Sorani.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/mobile.png" alt="Mobile layout" width="100%"><br><sub><b>Mobile</b> - responsive layout; the leaderboard turns into cards.</sub></td>
+    <td width="50%"></td>
   </tr>
 </table>
 
