@@ -47,6 +47,41 @@ def _needs_vision(ocr_used: bool, conf: float | None, text: str, threshold: floa
     return conf is None or conf < threshold
 
 
+# Arabic-script letters that Arabic never uses but Sorani (and Persian) do.
+_SORANI_HINT_LETTERS = frozenset("کیپچژگڤڕڵۆێەھ")
+
+
+def looks_like_sorani(text: str) -> bool:
+    """True when Arabic-script text contains a meaningful share of Kurdish/Persian-only letters."""
+    letters = [c for c in text if "؀" <= c <= "ۿ" and c.isalpha()]
+    if len(letters) < 40:
+        return False
+    hints = sum(1 for c in letters if c in _SORANI_HINT_LETTERS)
+    return hints >= 5 and hints / len(letters) >= 0.03
+
+
+def _sorani_without_model(ocr_used: bool, text: str, ocr_langs: str) -> bool:
+    """Tesseract has no official Sorani model: when ckb was requested but only the generic Arabic-script model
+    is installed, OCR confidence stays high while Kurdish letters are misread (ە→ه, ڕ→ر, ێ→ي). In that case the
+    page image should go to a vision model even though the confidence looks fine."""
+    if not ocr_used or "ckb" not in (ocr_langs or "").split("+"):
+        return False
+    try:
+        from .ocr_setup import resolve_langs
+        if "ckb" in resolve_langs(ocr_langs).split("+"):
+            return False  # a real ckb model is installed
+    except Exception:  # pragma: no cover - OCR setup problems are reported elsewhere
+        pass
+    return looks_like_sorani(text)
+
+
+def _finish(res: "ExtractionResult", ocr_used: bool, ocr_langs: str) -> "ExtractionResult":
+    if _sorani_without_model(ocr_used, res.text, ocr_langs):
+        res.warnings.append("sorani_ocr_without_ckb_model")
+        res.needs_vision = True
+    return res
+
+
 def extract_text(
     path,
     *,
@@ -88,11 +123,11 @@ def extract_text(
         ocr_used = res.ocr_attempted
         if not text:
             warnings.append("no text found in the document")
-        return ExtractionResult(
+        return _finish(ExtractionResult(
             text=text, page_count=res.page_count, confidence=conf, method=method,
             needs_vision=_needs_vision(ocr_used, conf, text, vision_conf_threshold, min_chars),
             warnings=warnings,
-        )
+        ), ocr_used, ocr_langs)
 
     # images
     from .image_ocr import OCRUnavailable, ocr_image_file
@@ -109,10 +144,10 @@ def extract_text(
     conf = (sum((pg.confidence or 0.0) * pg.words for pg in pages) / total) if total else None
     if not text:
         warnings.append("no text found in the document")
-    return ExtractionResult(
+    return _finish(ExtractionResult(
         text=text, page_count=len(pages), confidence=conf, method="ocr",
         needs_vision=_needs_vision(True, conf, text, vision_conf_threshold, min_chars), warnings=warnings,
-    )
+    ), True, ocr_langs)
 
 
 def render_page_images(path, *, max_pages: int = 3, dpi: int = 150) -> list[bytes]:

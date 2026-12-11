@@ -465,3 +465,27 @@ def test_ensure_tessdata_copies_or_downloads(tmp_path, monkeypatch):
     assert "ckb" in report
     # idempotent
     assert "already present" in ocr_setup.ensure_tessdata()
+
+
+# --- Sorani without a ckb Tesseract model -> vision fallback (orchestrator addition) ---------------------------
+def test_looks_like_sorani_distinguishes_kurdish_from_arabic():
+    from app.services.extraction import looks_like_sorani
+    kurdish = "ئەزموونی کار لە هەولێر، بەڕێوەبەری پرۆژە و گەشەپێدەری نەرمەکاڵا لە کۆمپانیای نموونە " * 3
+    arabic = "خبرة في إدارة المشاريع وتطوير البرمجيات في شركة نموذجية في أربيل منذ عدة سنوات " * 3
+    assert looks_like_sorani(kurdish)
+    assert not looks_like_sorani(arabic)
+    assert not looks_like_sorani("Python developer with Flask experience " * 5)
+
+
+def test_kurdish_sample_scan_requests_vision():
+    import pathlib
+    from app.services.extraction import extract_text
+    from app.services.extraction.ocr_setup import configure_tesseract, resolve_langs
+    sample = pathlib.Path(__file__).resolve().parents[1] / "samples" / "cv_ckb_scanned.png"
+    if not configure_tesseract() or not sample.exists():
+        pytest.skip("tesseract or sample missing")
+    if "ckb" in resolve_langs("eng+ara+ckb").split("+"):
+        pytest.skip("a real ckb model is installed")
+    res = extract_text(sample, ocr_langs="eng+ara+ckb")
+    assert res.needs_vision
+    assert "sorani_ocr_without_ckb_model" in res.warnings
