@@ -1,0 +1,32 @@
+{
+  "title": "Backend Python Developer",
+  "department": "Engineering",
+  "location": "Erbil",
+  "employment_type": "full_time",
+  "required_years": 3,
+  "required_skills": [
+    "Python",
+    "Flask",
+    "SQL",
+    "REST APIs",
+    "Git"
+  ],
+  "nice_skills": [
+    "Docker",
+    "Linux",
+    "PostgreSQL"
+  ],
+  "education_req": "bachelor",
+  "languages_req": [
+    "English",
+    "Kurdish"
+  ],
+  "description": "We are looking for a Backend Python Developer to join our small engineering team in Erbil. You will design, build and maintain the web services behind our customer portal and our mobile applications, working closely with front-end developers, QA engineers and the product owner.\n\nResponsibilities:\n- Design and implement REST APIs with Python and Flask.\n- Model data and write efficient SQL queries; own database migrations.\n- Write automated tests, take part in code reviews and keep the code base clean and documented.\n- Use Git and a pull-request workflow; help improve our CI pipeline.\n- Investigate production issues, monitor performance and fix bugs quickly.\n\nRequirements:\n- At least 3 years of professional experience building backend services with Python.\n- Solid knowledge of Flask, SQL databases, REST API design and Git.\n- A bachelor's degree in computer science, software engineering or a related field.\n- Good written and spoken English, plus Kurdish or Arabic for day-to-day work with the team.\n\nNice to have: Docker, Linux administration and PostgreSQL. We offer a friendly team, flexible hours and room to grow.",
+  "weights": {
+    "skills": 40,
+    "experience": 25,
+    "education": 15,
+    "languages": 10,
+    "cv_quality": 10
+  }
+}
