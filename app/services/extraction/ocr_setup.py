@@ -11,6 +11,9 @@ log = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TESSDATA_BASE_URL = "https://github.com/tesseract-ocr/tessdata_fast/raw/main/"
+# Linux package locations that ensure_tessdata() copies from before downloading.
+SYSTEM_TESSDATA_DIRS = (Path("/usr/share/tesseract-ocr/5/tessdata"), Path("/usr/share/tesseract-ocr/4.00/tessdata"),
+                        Path("/usr/share/tessdata"))
 
 _WINDOWS_PATHS = (
     r"C:\Program Files\Tesseract-OCR\tesseract.exe",
@@ -160,7 +163,7 @@ def ensure_tessdata() -> str:
         system_dirs.append(Path(os.environ["TESSDATA_PREFIX"]))
     if _state.get("cmd"):
         system_dirs.append(Path(_state["cmd"]).parent / "tessdata")
-    system_dirs += [Path("/usr/share/tesseract-ocr/5/tessdata"), Path("/usr/share/tessdata")]
+    system_dirs += list(SYSTEM_TESSDATA_DIRS)
     report: list[str] = []
     for name, remote in wanted.items():
         dest = target / f"{name}.traineddata"

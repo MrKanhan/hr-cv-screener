@@ -451,6 +451,7 @@ def test_ensure_tessdata_copies_or_downloads(tmp_path, monkeypatch):
     (fake_sys / "eng.traineddata").write_bytes(b"eng-data")
     (fake_sys / "script" / "Arabic.traineddata").write_bytes(b"script-data")
     monkeypatch.setattr(ocr_setup, "PROJECT_ROOT", tmp_path / "proj")
+    monkeypatch.setattr(ocr_setup, "SYSTEM_TESSDATA_DIRS", ())    # ignore real Linux tessdata on CI runners
     monkeypatch.setenv("TESSDATA_PREFIX", str(fake_sys))
     monkeypatch.setattr(ocr_setup, "configure_tesseract", lambda: True)
     monkeypatch.setattr(ocr_setup, "_state", {"configured": True, "ok": True, "cmd": None, "tessdata": None})
